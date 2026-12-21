@@ -1,11 +1,13 @@
 {
   "name": "shine-your-eye",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Scam check for Nigerian SMS, WhatsApp messages, links and account numbers, as an open agentic website other sites can call.",
   "license": "MIT",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node tools/agentify/scripts/build_network.mjs site/shine_your_eye.hocon --manifest site/agent-manifest.json && node tools/agentify/scripts/build_network.mjs caller-demo/oja_corner.hocon --manifest caller-demo/agent-manifest.json",
     "check": "node tools/agentify/scripts/build_network.mjs site/shine_your_eye.hocon --manifest site/agent-manifest.json --check && node tools/agentify/scripts/build_network.mjs caller-demo/oja_corner.hocon --manifest caller-demo/agent-manifest.json --check",
@@ -14,6 +16,7 @@
     "eval:blind-v1.0.0": "node eval/run_eval.mjs --checks eval/versions/checks_v1.0.0.js --set nsb",
     "serve": "node tools/agentify/scripts/serve_site.mjs site --port 8080 --open-as 127.0.0.1",
     "serve:caller": "node tools/agentify/scripts/serve_site.mjs caller-demo --port 8081 --open-as localhost",
-    "e2e": "bash tools/e2e/run_e2e.sh"
+    "e2e": "bash tools/e2e/run_e2e.sh",
+    "eval:blind-v1.2.1": "node eval/run_eval.mjs --checks eval/versions/checks_v1.2.1.js --set real"
   }
 }

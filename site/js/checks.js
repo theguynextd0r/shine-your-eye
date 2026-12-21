@@ -10,7 +10,7 @@
  * Text, link and account-number checks for messages Nigerians receive by SMS or WhatsApp.
  */
 export class ScamChecks {
-  static VERSION = "1.2.1";
+  static VERSION = "1.3.0";
 
   /** Points per finding. A verdict comes from the total and from any high finding. */
   static POINTS = { high: 4, medium: 2, low: 1, info: 0 };
@@ -207,6 +207,33 @@ export class ScamChecks {
       why: "High pay for anyone, with no experience, CV or interview, is bait. Real jobs ask what you can do.",
       pattern: /\b(no experience|no cv|no interview|ssce|o'?level|any (course|discipline|qualification)|no qualification|everybody (can|is) qualif\w*|all (graduates|applicants) (welcome|qualify))\b/i,
       also: /\b(salary|per month|monthly|weekly pay|per week|earn)\b[^.\n]{0,30}?(₦|ngn|n)?\s?\d{3,}|(₦|ngn|n)\s?[\d,]{5,}k?[^.\n]{0,20}\b(salary|per month|monthly|weekly)\b/i,
+    },
+    {
+      id: "job_unasked_offer",
+      severity: "high",
+      title: "A job you never applied for, paying a lot per day, through a chat",
+      why: "Texts saying you were 'selected', your 'CV passed' or 'HR recommends you', with ₦20,000 to ₦70,000 a day for easy or home work and a WhatsApp contact, are task scams: small payouts first, then 'deposits' you never get back.",
+      pattern: /\byou (have been|'ve been|are|were) (selected|chosen|shortlisted)\b[^.\n]{0,40}?\b(work|job|opportunit\w*|position|role)\b|\byour (job |work )?(request|application|cv|resume)\b[^.\n]{0,25}?\b(approved|successful|passed|accepted)\b|\b(human resources|hr)\b[^.\n]{0,15}?\brecommends?\b|\b(work (at|from) home|remote work|online (remote )?work|online job|easy work|easy job)\b/i,
+      also: /(₦|ngn|n)?\s?\d[\d,]{3,}(\s?-\s?(₦|ngn|n)?\s?\d[\d,]{3,})?\+?\s?(k\b|naira|nair\b|ngn)?\s?(\/\s?day|per day|a day|in a day|each day|every day|daily)\b|\b(daily (salary|income|pay|earnings?)|salary)\b[^.\n]{0,25}?\d[\d,]{3,}/i,
+      needs: ["link", "phone"],
+    },
+    {
+      id: "loan_offer_link",
+      severity: "medium",
+      title: "An unasked-for loan offer with a link or number to register",
+      why: "Loan offers that arrive by text with a link, or 'register with this your number', often lead to illegal loan apps that charge huge fees and harass your contacts. Use only a loan you looked for yourself, from a lender on the FCCPC list.",
+      pattern: /\b(eligible|qualif\w*) (to|for) (a |an )?loans?\b|\bloans?\b[^.\n]{0,40}?\binstantly\b|\binstant(ly)?\b[^.\n]{0,20}?\bloans?\b|\bloans? (of |up to )(₦|ngn|n)?\s?[\d,]+k?|\bquick disbursement\b|\b(money|loan|amount|sum)\b[^.\n]{0,30}?\byou applied for\b[^.\n]{0,40}?\b(approved|disbursed|ready)\b|\bregister with (this )?your (phone )?number\b/i,
+      needs: ["link", "phone"],
+      unlessFound: "loan_bait",
+    },
+    {
+      id: "money_waiting_claim",
+      severity: "high",
+      title: "Says money is waiting for you and you must claim it through a link",
+      why: "A 'reward', 'refund' or 'bonus' you did not expect, which you must claim or check through a link, is bait for your login, card details or a 'withdrawal fee'.",
+      pattern: /\b(reward|bonus|winnings|prize|cash ?back|refund|payout|grant)\b(?:[^.\n]|\.(?=\d)){0,40}?\b(received|credited|waiting|is ready|available|has been (sent|credited|added|approved|released))\b/i,
+      also: /\b(claim|check (it )?(at|here|now)|click|redeem|withdraw)\b/i,
+      needs: ["link"],
     },
     {
       id: "contact_number_for_bank",

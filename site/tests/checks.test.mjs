@@ -94,3 +94,18 @@ test("every check has Pidgin text, and dynamic titles keep their names", async f
   assert.match(title, /GTBank/);
   assert.match(why, /gtbank\.com/);
 });
+
+test("1.3.0 rules leave look-alike genuine messages alone", function lookAlikes() {
+  const fine = [
+    "Dear Tunde, you are eligible for a loan of up to N200,000 on QuickCredit. Dial *901*11# to apply.",
+    "We are hiring 2 cleaners for our office in Yaba. N5,000 per day. Call 08031234567.",
+    "Your cashback of N300 has been credited to your wallet. Thank you for using our app.",
+    "Dear Amaka, you have been shortlisted for the Graduate Trainee role. Your interview is on Monday at our Ikeja office.",
+  ];
+  for (const text of fine) {
+    const r = ScamChecks.checkMessage(text);
+    const ids = r.findings.map(function id(f) { return f.id; });
+    for (const id of ["job_unasked_offer", "money_waiting_claim"]) assert.ok(!ids.includes(id), id + " fired on: " + text);
+    assert.notEqual(r.verdict, "likely_scam", text);
+  }
+});
