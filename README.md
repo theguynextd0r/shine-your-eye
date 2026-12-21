@@ -4,6 +4,8 @@
 
 Shine Your Eye is a scam check for the messages Nigerians get every day: fake "BVN blocked" alerts, "I sent money to you by mistake", fake credit alerts, POS "reversals", 'put 20k, collect 60k' schemes, fake giveaways and fake job offers. You paste an SMS, a WhatsApp message, a job offer, a link or an account number. It shows the red flags, quotes the words that raised each one, and tells you what to do now, in English or Nigerian Pidgin.
 
+It is built for Nigeria first and also catches common scams from abroad: fake parcel fees, "account locked" links to look-alike sites, prize and refund bait, "payment approved, call this number" and work-from-home job offers (see Results).
+
 It is also an **open agentic website**. A small team of agents explains the result in plain English or Pidgin. Any other agentic website, such as a marketplace, a job board or a POS app, can call Shine Your Eye before its visitor pays. The call happens after the visitor agrees on a consent card, and the agents run in the visitor's browser.
 
 - **Live site:** `https://shine-your-eye.theguynextdoor0210.workers.dev`

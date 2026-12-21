@@ -155,3 +155,5 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+
+.lede-small { font-size: 1rem; margin-top: -0.5rem; opacity: 0.85; }
