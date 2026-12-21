@@ -18,7 +18,7 @@ blockquote { margin: 0; padding: 10px 12px; background: #f4eefa; border-left: 4p
 .foot { color: #5b5463; font-size: 0.9em; padding: 24px 0 40px; }
 #agent-app { --ns-font: system-ui, sans-serif; --ns-bg: #ffffff; --ns-fg: #1d1a22; --ns-primary: #6b2fa3; --ns-accent: #4b1f75; --ns-border: #e3d9ec; --ns-panelbg: #ffffff; --ns-msgbg: #f4eefa; --ns-muted: #5b5463; }
 .assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 600px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: clamp(420px, 62vh, 600px); }
 #agent-app .ns-chat { background: var(--ns-bg); }
 #agent-app button { margin: 0; }
 #agent-app .ns-consent { background: #fffbeb; }

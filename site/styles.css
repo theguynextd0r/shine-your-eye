@@ -119,7 +119,7 @@ button.primary:focus-visible { outline: 3px solid var(--amber); outline-offset: 
   gap: 16px;
   margin-top: 16px;
 }
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 640px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: clamp(420px, 62vh, 600px); }
 #agent-app .ns-chat { background: var(--ns-bg); }
 #agent-app input[type="checkbox"],
 #agent-app input[type="radio"] { width: auto; }
