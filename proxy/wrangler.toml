@@ -3,6 +3,10 @@ name = "shine-your-eye-llm"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
+# Workers AI through a binding: no token needed. The free daily allowance applies.
+[ai]
+binding = "AI"
+
 [vars]
 # The two sites, exactly (scheme + host, no trailing slash).
 ALLOWED_ORIGINS = "https://shine-your-eye.theguynextdoor0210.workers.dev,https://oja-corner-demo.theguynextdoor0210.workers.dev"

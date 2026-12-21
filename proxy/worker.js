@@ -65,6 +65,9 @@ export default {
     body.model = model;
     const cap = Number(env.MAX_TOKENS || 2048);
     body.max_tokens = Math.min(Number(body.max_tokens) || cap, cap);
+    if (env.AI && !env.UPSTREAM_BASE) {
+      return runWithBinding(env, body, cors);
+    }
     if (!env.UPSTREAM_API_KEY) {
       return text("The free chat is not set up yet: the UPSTREAM_API_KEY secret is missing.", 503, cors);
     }
@@ -77,8 +80,10 @@ export default {
         body: JSON.stringify(body),
       });
     } catch (error) {
-      console.log(`upstream fetch failed: ${error && error.message}`);
-      return text(`The free AI service could not be reached. Try again in a moment. (${error && error.name})`, 502, cors);
+      const key = String(env.UPSTREAM_API_KEY || "").trim();
+      const detail = String(error && error.message).split(key).join("[key]").slice(0, 200);
+      console.log(`upstream fetch failed: ${detail}`);
+      return text(`The free AI service could not be reached. Try again in a moment. (${error && error.name}: ${detail})`, 502, cors);
     }
     if (!upstream.ok) {
       const detail = await upstream.text();
@@ -99,6 +104,29 @@ export default {
     });
   },
 };
+
+/**
+ * Run the request on Workers AI through the Worker's "AI" binding: no token needed.
+ * Streams back OpenAI-format server-sent events, or returns the JSON answer.
+ */
+async function runWithBinding(env, body, cors) {
+  const { model, ...input } = body;
+  let result;
+  try {
+    result = await env.AI.run(model, input);
+  } catch (error) {
+    const message = String(error && error.message).slice(0, 300);
+    console.log(`workers ai failed: ${message}`);
+    if (/neuron|allocation|quota|4006/i.test(message)) {
+      return text(ALLOWANCE_USED, 429, cors);
+    }
+    return text(`The free AI service failed: ${message}`, 502, cors);
+  }
+  if (result instanceof ReadableStream) {
+    return new Response(result, { status: 200, headers: { ...cors, "Content-Type": "text/event-stream", "Cache-Control": "no-store" } });
+  }
+  return json(result, 200, cors);
+}
 
 /** Comma-separated setting as a list. */
 function list(value) {
