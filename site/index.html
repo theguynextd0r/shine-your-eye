@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shine Your Eye: check a message before you click, pay or reply</title>
+  <meta name="description" content="Paste a suspicious SMS, WhatsApp message, link or account number. Shine Your Eye shows the red flags with evidence, in your browser. Other agentic websites can call it too.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#check">Skip to the checker</a>
+  <header class="top">
+    <div class="wrap">
+      <p class="brand"><img src="favicon.svg" alt="" width="36" height="36"> Shine Your Eye</p>
+      <nav aria-label="Sections">
+        <a href="#check">Check</a>
+        <a href="#assistant">Ask the agents</a>
+        <a href="#for-sites">For other sites</a>
+        <a href="#how">How it decides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Shine your eye before you click, pay or reply.</h1>
+      <p class="lede">Paste the SMS, WhatsApp message, job offer, link or account number. You get the red flags, the exact words that raised them, and what to do now. The check runs in your browser and never opens the link.</p>
+    </section>
+
+    <section id="check" class="card wrap" aria-labelledby="check-heading">
+      <h2 id="check-heading">Check a message</h2>
+      <form id="check-form" novalidate>
+        <label for="check-text">Message, job offer, link or account number</label>
+        <textarea id="check-text" name="text" rows="6" maxlength="6000" placeholder="e.g. Dear Customer, your account will be blocked in 24 hours. Click here to verify your BVN…"></textarea>
+        <div class="row">
+          <button type="submit" class="primary">Check it</button>
+          <label class="inline" for="check-examples">or try an example:</label>
+          <select id="check-examples">
+            <option value="">Choose an example…</option>
+          </select>
+          <span class="lang" role="group" aria-label="Language of the result">
+            <button type="button" id="lang-en" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" id="lang-pcm" data-lang="pcm" aria-pressed="false">Pidgin</button>
+          </span>
+        </div>
+      </form>
+      <div id="check-result" class="result" tabindex="-1" aria-live="polite" hidden></div>
+      <p id="privacy-note" class="note">This check runs on your device and sends nothing. The assistant below is different: it sends your message to the AI provider in its settings.</p>
+    </section>
+
+    <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the agent team</h2>
+      <p>Three agents work together: the <strong>Scam Desk</strong> talks to you, the <strong>Message Reader</strong> runs the message checks, and the <strong>Link Inspector</strong> looks at each link. The verdict always comes from the site's checks; the agents explain it in plain English or Pidgin.</p>
+      <p class="assistant-note">Your messages and this page's check results go to the AI provider you choose in the settings below. Nothing here can move money, and the assistant never asks for your PIN, OTP or BVN.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the checker above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="for-sites" class="card wrap" aria-labelledby="sites-heading">
+      <h2 id="sites-heading">For other agentic websites</h2>
+      <p>Any site that follows the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">Open Agentic Web spec</a> can ask Shine Your Eye before its visitor pays or clicks: a marketplace checking a seller's message, a job board checking a job post, a POS app checking a "reversal" text, a church or school group checking a giveaway. The network runs in your visitor's browser, on your visitor's model, after they agree on a consent card.</p>
+      <dl class="facts">
+        <dt>Network URL</dt><dd><code id="network-url">shine_your_eye</code></dd>
+        <dt>Shared with every site</dt><dd><code>check_message</code>, <code>check_link</code>, <code>check_account</code> (read-only, no page state, nothing personal kept)</dd>
+        <dt>Add to your network</dt><dd>Put the network URL in your agent's <code>tools</code>, its origin in <code>allowed_peers</code>, and a label in <code>link_labels</code>. See the <a href="https://github.com/theguynextd0r/shine-your-eye#call-it-from-your-site">developer guide</a>.</dd>
+        <dt>Example caller</dt><dd><a id="caller-demo-link" href="https://github.com/theguynextd0r/shine-your-eye/tree/main/caller-demo">Oja Corner</a>, a demo marketplace on another origin that asks Shine Your Eye before a buyer pays.</dd>
+      </dl>
+    </section>
+
+    <section id="how" class="wrap two" aria-labelledby="how-heading">
+      <div>
+        <h2 id="how-heading">How it decides</h2>
+        <ul class="plain">
+          <li><strong>Code decides, the model explains.</strong> 38 text rules, 14 link checks and the CBN NUBAN account check digit give the verdict. The same code runs on this page, in the agents' tools and for other sites.</li>
+          <li><strong>Never "safe".</strong> The best answer is "No red flags found", because a clean message can still be a trick.</li>
+          <li><strong>Links are never opened.</strong> They are judged by how they are written: borrowed bank names, misspellings, shorteners, free hosts, cheap endings.</li>
+          <li><strong>Evidence, not vibes.</strong> Every red flag quotes the words that raised it.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tested, with the misses shown</h2>
+        <p>Results, the test sets and the script that produces them are in the <a href="https://github.com/theguynextd0r/shine-your-eye#results">project README</a>, including the first blind run on an independent benchmark and what it missed.</p>
+        <p class="note">Bank and agency names appear only to spot impersonation. Shine Your Eye is not affiliated with any bank, telco or government agency. It is not legal or financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Open source (MIT) at <a href="https://github.com/theguynextd0r/shine-your-eye">github.com/theguynextd0r/shine-your-eye</a>. Built for the Open Agentic Web Challenge. Browser runtime: nsdeploy (Apache 2.0).</p>
+  </footer>
+</body>
+</html>

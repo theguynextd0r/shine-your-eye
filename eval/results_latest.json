@@ -1,0 +1,48 @@
+{
+  "checker": "1.2.0",
+  "node": "v22.23.5",
+  "date": "2026-12-20T19:52:09.283Z",
+  "reports": [
+    {
+      "set": "dev",
+      "name": "Development set (constructed, used to write the rules)",
+      "messages": 55,
+      "scams": 37,
+      "legit": 18,
+      "accuracy": "100.0%",
+      "scamsCaught": "37/37 (100.0%)",
+      "scamsCaughtAsLikelyScam": "34/37 (91.9%)",
+      "falseAlarms": "0/18 (0.0%)",
+      "falseAlarmsAsLikelyScam": "0/18 (0.0%)",
+      "medianMs": 0.15,
+      "p95Ms": 0.93,
+      "misses": []
+    },
+    {
+      "set": "nsb",
+      "name": "NaijaScamBench v0 (independent, CC BY 4.0; blind for v1.0.0 only, rules tuned on it from v1.1.0)",
+      "messages": 180,
+      "scams": 49,
+      "legit": 131,
+      "accuracy": "98.9%",
+      "scamsCaught": "47/49 (95.9%)",
+      "scamsCaughtAsLikelyScam": "39/49 (79.6%)",
+      "falseAlarms": "0/131 (0.0%)",
+      "falseAlarmsAsLikelyScam": "0/131 (0.0%)",
+      "medianMs": 0.06,
+      "p95Ms": 0.21,
+      "misses": [
+        {
+          "kind": "missed scam",
+          "id": "X-166",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-168",
+          "verdict": "no_red_flags_found"
+        }
+      ]
+    }
+  ]
+}

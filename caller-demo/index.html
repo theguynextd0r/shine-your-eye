@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oja Corner (demo): classifieds that ask Shine Your Eye before you pay or apply</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/listings.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <p class="brand">Oja Corner <span class="tag">demo classifieds</span></p>
+  </header>
+  <main class="wrap">
+    <p class="banner">This is a demo on a second website, to show one agentic site calling another. The sellers and employers are fictional; nothing can be bought or applied for here.</p>
+    <h1>For sale</h1>
+    <div id="listings" class="listings"></div>
+    <h2 class="section">Jobs</h2>
+    <div id="jobs" class="listings"></div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask before you pay or apply</h2>
+      <p>Ask the Oja Corner assistant about a listing or a job. Before you pay a seller or apply for a job, it can ask <a id="shine-link" href="http://127.0.0.1:8080/">Shine Your Eye</a>, a scam-check site on another address, to check the seller's or employer's message. You'll see a consent card first, showing exactly what will be sent.</p>
+      <p class="assistant-note">Your messages and the listings go to the AI provider you choose in the settings below. Only the seller's or employer's message goes to Shine Your Eye, never your details.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot"><p>Part of <a href="https://github.com/theguynextd0r/shine-your-eye">Shine Your Eye</a> (MIT). Fictional demo; not a real shop.</p></footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+  "brand": "Shine Your Eye",
+  "networks": [
+    {
+      "name": "shine_your_eye",
+      "front_man": "scam_desk",
+      "hocon": "./shine_your_eye.network.json",
+      "description": "Paste a suspicious SMS, WhatsApp message, link or account number, and the agents will show you the red flags with evidence.",
+      "tags": [
+        "agentified-website",
+        "scam-check",
+        "nigeria",
+        "fraud",
+        "phishing"
+      ],
+      "sample_queries": [
+        "Is this real? Dear Customer, your GTBank account has been restricted due to BVN update. To avoid permanent deactivation, call our customer care on 08100000001 now.",
+        "Check this link before I open it: bit[.]ly/bvnsecure",
+        "Abeg check this one: Congrats you don win 1 million naira for the Christmas giveaway! Click wa[.]me/2348100000003 to claim your reward before e expire today.",
+        "Can account number 0000014579 be a First Bank account?",
+        "Can you block the scammer's number and get my money back?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may call this network; it calls no other site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "shine_your_eye",
+    "front_man": "scam_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5d45"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "shine_your_eye",
+        "front_man": "scam_desk",
+        "aliases": [
+          "shine_your_eye",
+          "scam_desk"
+        ],
+        "url": "shine_your_eye"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_message",
+      "check_link",
+      "check_account",
+      "show_check_on_page"
+    ]
+  }
+}

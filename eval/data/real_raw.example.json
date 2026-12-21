@@ -1,0 +1,6 @@
+{
+  "messages": [
+    {"id": "r01", "label": "scam", "type": "bvn_block", "text": "Paste the message exactly as received here.", "received": "2026-12", "channel": "sms", "consent": "own phone"},
+    {"id": "r02", "label": "legit", "type": "debit_alert", "text": "A real message you know is genuine, for false-alarm testing.", "received": "2026-12", "channel": "sms", "consent": "own phone"}
+  ]
+}

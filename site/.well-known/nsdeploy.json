@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "shine_your_eye",
+      "front_man": "scam_desk",
+      "aliases": [
+        "shine_your_eye",
+        "scam_desk"
+      ],
+      "url": "shine_your_eye"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

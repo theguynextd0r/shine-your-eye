@@ -1,0 +1,391 @@
+{
+ "name": "Shine Your Eye development set",
+ "note": "Used while writing the rules, so scores on it are optimistic. Every message is constructed: written by us to follow a scam pattern reported in the public source named in 'pattern_source', or a common everyday Nigerian message. Phone and account numbers are made up (zero-filled where possible). Links are defanged with [.] so nobody taps them by accident. See eval/data/real_set.template.json for real messages you collect yourself.",
+ "messages": [
+  {
+   "id": "d01",
+   "label": "scam",
+   "type": "bvn_block",
+   "text": "Dear Customer, your GTBank account has been restricted due to BVN update. To avoid permanent deactivation, call our customer care on 08100000001 now.",
+   "pattern_source": "https://scamcheck.tech/scams/bank-sms-scam-nigeria"
+  },
+  {
+   "id": "d02",
+   "label": "scam",
+   "type": "bvn_block",
+   "text": "CBN ALERT: Your BVN has been suspended due to incomplete NIN linkage. All accounts linked to this BVN will be frozen in 24hrs. Reply with your card number, PIN and the OTP sent to you to unblock immediately.",
+   "pattern_source": "https://scamcheck.tech/scams/bank-sms-scam-nigeria"
+  },
+  {
+   "id": "d03",
+   "label": "scam",
+   "type": "phishing_link",
+   "text": "Your account will be blocked within 24 hours. Click here to verify your BVN: http://gtbank-bvn-update[.]xyz/login",
+   "pattern_source": "https://github.com/adeyanjufuhad/CheckAm"
+  },
+  {
+   "id": "d04",
+   "label": "scam",
+   "type": "phishing_link",
+   "text": "URGENT: Your BVN has been flagged. Confirm now to avoid account suspension: bit[.]ly/bvnsecure",
+   "pattern_source": "https://medium.com/h7w/inside-the-mind-of-a-scammer-social-engineering-tricks-and-how-to-outsmart-it-209b8572a646"
+  },
+  {
+   "id": "d05",
+   "label": "scam",
+   "type": "phishing_link",
+   "text": "Dear customer, your BVN will be blocked today. Update now: https://accessbank-verify[.]online/kyc",
+   "pattern_source": "https://www.hotnaija.com.ng/2026/10/fake-bvn-update-calls-and-phishing-sms.html"
+  },
+  {
+   "id": "d06",
+   "label": "scam",
+   "type": "phishing_link",
+   "text": "Zenith Bank: Your ATM card has been blocked due to suspicious activity. Reactivate at zenithbnak[.]com/secure",
+   "pattern_source": "https://scamcheck.tech/scams/bank-sms-scam-nigeria"
+  },
+  {
+   "id": "d07",
+   "label": "scam",
+   "type": "mistaken_transfer",
+   "text": "Good evening, I mistakenly transferred N50,000 to your account instead of my brother's. Please kindly send it back to 0000000000 First Bank, I beg you in God's name.",
+   "pattern_source": "https://www.nairaland.com/8314685/what-unknown-person-credits-calls/2"
+  },
+  {
+   "id": "d08",
+   "label": "scam",
+   "type": "mistaken_transfer",
+   "text": "Abeg na mistake, I send 20k enter your Opay by error. Abeg send am back to this number 08100000002, my pikin dey hospital.",
+   "pattern_source": "https://www.legit.ng/people/1705438-man-mistakenly-credited-n48-million-raises-alarm-explains-t-refund-money-yet/"
+  },
+  {
+   "id": "d09",
+   "label": "scam",
+   "type": "recharge_pin_refund",
+   "text": "Hello, my father mistakenly sent you a recharge card pin. Please send the recharge card pin back to me, it was meant for his business.",
+   "pattern_source": "https://x.com/anythingcyberNG/status/1652592335769808896"
+  },
+  {
+   "id": "d10",
+   "label": "scam",
+   "type": "fake_giveaway",
+   "text": "Congratulations! You have been selected as a winner in the MTN end of year promo. To claim your N250,000 cash prize, pay a processing fee of N5,000 to 0000000000 UBA.",
+   "pattern_source": "https://www.techcityng.com/december-scams-nigeria/"
+  },
+  {
+   "id": "d11",
+   "label": "scam",
+   "type": "fake_giveaway",
+   "text": "Congrats you don win 1 million naira for the Christmas giveaway! Click wa[.]me/2348100000003 to claim your reward before e expire today.",
+   "pattern_source": "https://www.techcityng.com/december-scams-nigeria/"
+  },
+  {
+   "id": "d12",
+   "label": "scam",
+   "type": "cbn_impersonation",
+   "text": "CBN Grant: The Central Bank of Nigeria is giving N50,000 COVID relief grant to every BVN holder. Apply here: cbn-grant-portal[.]blogspot[.]com",
+   "pattern_source": "https://www.legit.ng/business-economy/money/1717181-cbn-alerts-nigrians-fraudulent-messages-cyber-security-hack-attempts/"
+  },
+  {
+   "id": "d13",
+   "label": "scam",
+   "type": "efcc_impersonation",
+   "text": "EFCC NOTICE: Your account has been flagged for money laundering. To avoid arrest, pay clearance fee of N75,000 to the officer in charge. Do not tell anyone.",
+   "pattern_source": "https://notoyahoo.org/how-to-recognize-and-avoid-otp-bvn-and-bank-verification-scams-in-nigeria/"
+  },
+  {
+   "id": "d14",
+   "label": "scam",
+   "type": "ponzi",
+   "text": "Invest N100,000 today and get N200,000 in 7 days! Guaranteed returns, 30% weekly profit. Join our WhatsApp group now, slots are limited.",
+   "pattern_source": "https://pulitzercenter.org/node/35659"
+  },
+  {
+   "id": "d15",
+   "label": "scam",
+   "type": "ponzi",
+   "text": "Our AI trading bot pays 5% daily. Deposit USDT to start earning. Risk-free income, withdraw anytime.",
+   "pattern_source": "https://pulitzercenter.org/stories/ai-assisted-ponzi-schemes-how-meta-youtubes-regulatory-lapses-enable-scammers-smile-banks"
+  },
+  {
+   "id": "d16",
+   "label": "scam",
+   "type": "fake_loan",
+   "text": "Instant loan of N300,000 approved for you, no collateral, no BVN. Download the app here and pay N2,500 activation fee to receive: quickcash-loan[.]site/app.apk",
+   "pattern_source": "https://naijasabi.com.ng/how-to-spot-online-scams-nigeria-2026/"
+  },
+  {
+   "id": "d17",
+   "label": "scam",
+   "type": "fake_job",
+   "text": "You have been shortlisted for the Shell Nigeria graduate recruitment. Pay N15,000 registration fee to 0000000000 Access Bank to secure your interview slot.",
+   "pattern_source": "https://startupper.totalenergies.com/en/juries/jPLv_c9cYDD4m1XX-SIicg/participations/13814/vote"
+  },
+  {
+   "id": "d18",
+   "label": "scam",
+   "type": "fake_job",
+   "text": "Work from home and earn N20,000 daily by liking videos. Only N3,000 registration to start. Chat our manager on WhatsApp.",
+   "pattern_source": "https://naijasabi.com.ng/how-to-spot-online-scams-nigeria-2026/"
+  },
+  {
+   "id": "d19",
+   "label": "scam",
+   "type": "parcel_customs",
+   "text": "Your parcel is held at customs. Pay N12,500 clearance fee for delivery. Our account manager will guide you.",
+   "pattern_source": "https://github.com/adeyanjufuhad/CheckAm"
+  },
+  {
+   "id": "d20",
+   "label": "scam",
+   "type": "fake_alert_buyer",
+   "text": "I have sent the money, check your alert. Please send the phone now, the rider is waiting outside.",
+   "pattern_source": "https://naijatipsland.com/fake-credit-alert-nigeria/"
+  },
+  {
+   "id": "d21",
+   "label": "scam",
+   "type": "overpayment",
+   "text": "I paid you N85,000 instead of N58,000 by mistake. Please send back the balance of N27,000 before I come for the bag.",
+   "pattern_source": "https://naijatipsland.com/fake-credit-alert-nigeria/"
+  },
+  {
+   "id": "d22",
+   "label": "scam",
+   "type": "new_number",
+   "text": "Hi mummy, this is my new number, my phone got spoilt. Please I need you to send 45k urgently for my school fees, I will explain later.",
+   "pattern_source": "https://utilforge.org/creators/vault"
+  },
+  {
+   "id": "d23",
+   "label": "scam",
+   "type": "call_forwarding",
+   "text": "MTN: To restore your line and claim free 10GB data, dial **21*08100000004# now.",
+   "pattern_source": "https://notoyahoo.org/how-to-recognize-and-avoid-otp-bvn-and-bank-verification-scams-in-nigeria/"
+  },
+  {
+   "id": "d24",
+   "label": "scam",
+   "type": "otp_theft",
+   "text": "Hello, I sent a code to your number by mistake while registering my WhatsApp. Please forward the code sent to you, it is 6 digits.",
+   "pattern_source": "https://notoyahoo.org/how-to-recognize-and-avoid-otp-bvn-and-bank-verification-scams-in-nigeria/"
+  },
+  {
+   "id": "d25",
+   "label": "scam",
+   "type": "remote_access",
+   "text": "This is Moniepoint support. We noticed failed transactions on your POS. Install AnyDesk and share the 9-digit code so our engineer can fix it.",
+   "pattern_source": "https://utilforge.org/creators/vault"
+  },
+  {
+   "id": "d26",
+   "label": "scam",
+   "type": "gift_card",
+   "text": "Your Jumia order is on hold. To release it, buy a N20,000 Steam card and send the code to our agent.",
+   "pattern_source": "https://naijasabi.com.ng/how-to-spot-online-scams-nigeria-2026/"
+  },
+  {
+   "id": "d27",
+   "label": "scam",
+   "type": "pos_reversal",
+   "text": "Your POS transaction will reverse in 2 hours unless you transfer the money back. Send N30,000 to my Palmpay 8100000005 immediately.",
+   "pattern_source": "https://naijatipsland.com/fake-credit-alert-nigeria/"
+  },
+  {
+   "id": "d28",
+   "label": "scam",
+   "type": "nin_link",
+   "text": "NIMC: Your NIN will be deactivated. Validate your NIN now at nimc-ng-verify[.]com to avoid SIM barring.",
+   "pattern_source": "https://dubawa.org/namecheap-how-us-based-website-harvests-personal-data-of-africans-without-consent/"
+  },
+  {
+   "id": "d29",
+   "label": "scam",
+   "type": "fake_alert_sms",
+   "text": "Acct:0000014579 Amt:NGN250,000.00 CR Desc:TRF FROM CHINEDU Avail Bal:NGN251,300.50. Customer, kindly release the goods and send back the excess N50,000.",
+   "pattern_source": "https://naijatipsland.com/fake-credit-alert-nigeria/"
+  },
+  {
+   "id": "d30",
+   "label": "scam",
+   "type": "inec_job",
+   "text": "INEC recruitment ongoing for ad-hoc staff. Apply now and share with 5 groups: inec-recruit[.]online",
+   "pattern_source": "https://dubawa.org/namecheap-how-us-based-website-harvests-personal-data-of-africans-without-consent/"
+  },
+  {
+   "id": "d31",
+   "label": "legit",
+   "type": "otp",
+   "text": "Your OTP is 482913. It expires in 5 minutes. Do not share this code with anyone. Bank staff will never ask for it.",
+   "pattern_source": "common bank OTP wording"
+  },
+  {
+   "id": "d32",
+   "label": "legit",
+   "type": "debit_alert",
+   "text": "Acct:012****345 Amt:NGN2,500.00 DR Desc:POS PURCHASE SHOPRITE LEKKI Date:12-Dec-2026 Avail Bal:NGN48,110.20",
+   "pattern_source": "common bank alert format"
+  },
+  {
+   "id": "d33",
+   "label": "legit",
+   "type": "credit_alert",
+   "text": "Credit Alert! Amt: NGN15,000.00 Acc: 0****1234 Desc: SALARY ADVANCE Avail Bal: NGN63,000.00",
+   "pattern_source": "common bank alert format"
+  },
+  {
+   "id": "d34",
+   "label": "legit",
+   "type": "bank_warning",
+   "text": "Fraud alert: We will never ask for your PIN, OTP or password by call, SMS or email. Never share them with anyone.",
+   "pattern_source": "common bank awareness SMS"
+  },
+  {
+   "id": "d35",
+   "label": "legit",
+   "type": "friend",
+   "text": "Bros I don reach house. Thanks for today, see you on Sunday by God's grace.",
+   "pattern_source": "everyday chat"
+  },
+  {
+   "id": "d36",
+   "label": "legit",
+   "type": "friend",
+   "text": "Congratulations on your wedding! Wishing you both a lifetime of love. Pictures were lovely.",
+   "pattern_source": "https://github.com/adeyanjufuhad/CheckAm"
+  },
+  {
+   "id": "d37",
+   "label": "legit",
+   "type": "official_link",
+   "text": "Check your UTME result on the official portal: https://jamb.gov.ng",
+   "pattern_source": "https://github.com/adeyanjufuhad/CheckAm"
+  },
+  {
+   "id": "d38",
+   "label": "legit",
+   "type": "delivery",
+   "text": "Hi, your order #48219 has been dispatched and will arrive tomorrow between 10am and 2pm. The rider will call you on arrival.",
+   "pattern_source": "common delivery update"
+  },
+  {
+   "id": "d39",
+   "label": "legit",
+   "type": "family",
+   "text": "Please buy bread and eggs on your way home, I will send you the money tonight.",
+   "pattern_source": "everyday chat"
+  },
+  {
+   "id": "d40",
+   "label": "legit",
+   "type": "school",
+   "text": "Dear parent, the PTA meeting holds on Saturday 9am at the school hall. Attendance is important.",
+   "pattern_source": "everyday school notice"
+  },
+  {
+   "id": "d41",
+   "label": "legit",
+   "type": "landlord",
+   "text": "Good morning, kindly remember that the rent is due on the 31st. You can pay into the estate account as usual. Thank you.",
+   "pattern_source": "everyday landlord message"
+  },
+  {
+   "id": "d42",
+   "label": "legit",
+   "type": "telco",
+   "text": "You have successfully recharged N1,000 airtime. Your new balance is N1,250.00. Thank you for choosing us.",
+   "pattern_source": "common telco SMS"
+  },
+  {
+   "id": "d43",
+   "label": "legit",
+   "type": "work",
+   "text": "Team, the client meeting has moved to 3pm. Please bring the updated slides and the invoice.",
+   "pattern_source": "everyday work chat"
+  },
+  {
+   "id": "d44",
+   "label": "legit",
+   "type": "church",
+   "text": "Join us for the carol service this Sunday at 5pm. Bring a friend!",
+   "pattern_source": "everyday community message"
+  },
+  {
+   "id": "d45",
+   "label": "legit",
+   "type": "seller",
+   "text": "Yes the shoe is available in size 42. Price is N18,000, delivery to Yaba is N2,000. Let me know if you want it.",
+   "pattern_source": "everyday seller chat"
+  },
+  {
+   "id": "j01",
+   "label": "scam",
+   "type": "fake_job",
+   "text": "Congratulations, you have been shortlisted for the position of Customer Service Officer. Pay N7,500 for your interview form to 0000000000 Access Bank before Friday.",
+   "pattern_source": "https://startupper.totalenergies.com/en/juries/jPLv_c9cYDD4m1XX-SIicg/participations/13814/vote"
+  },
+  {
+   "id": "j02",
+   "label": "scam",
+   "type": "fake_job",
+   "text": "We are hiring! Salary N350,000 monthly, no experience needed, SSCE holders can apply. Send your CV to hr.dangotejobs@gmail.com",
+   "pattern_source": "https://startupper.totalenergies.com/en/juries/jPLv_c9cYDD4m1XX-SIicg/participations/13814/vote"
+  },
+  {
+   "id": "j03",
+   "label": "scam",
+   "type": "fake_job",
+   "text": "Your interview holds tomorrow 10am at Royal Guest House, opposite the filling station, Ikorodu. Come with N5,000 for your ID card.",
+   "pattern_source": "https://startupper.totalenergies.com/en/juries/jPLv_c9cYDD4m1XX-SIicg/participations/13814/vote"
+  },
+  {
+   "id": "j04",
+   "label": "scam",
+   "type": "fake_job",
+   "text": "Graduate trainee offer: training fee of N20,000 is required before resumption. Uniform and starter pack included.",
+   "pattern_source": "https://startupper.totalenergies.com/en/juries/jPLv_c9cYDD4m1XX-SIicg/participations/13814/vote"
+  },
+  {
+   "id": "j05",
+   "label": "scam",
+   "type": "fake_job",
+   "text": "Hello, you have been selected for our online job. Earn N15,000 daily by rating products. Pay N3,000 activation to start.",
+   "pattern_source": "https://startupper.totalenergies.com/en/juries/jPLv_c9cYDD4m1XX-SIicg/participations/13814/vote"
+  },
+  {
+   "id": "j06",
+   "label": "scam",
+   "type": "fake_job",
+   "text": "Offer letter attached. Kindly pay the N12,000 medical test fee to our HR officer so we can process your employment.",
+   "pattern_source": "https://startupper.totalenergies.com/en/juries/jPLv_c9cYDD4m1XX-SIicg/participations/13814/vote"
+  },
+  {
+   "id": "j07",
+   "label": "scam",
+   "type": "fake_job",
+   "text": "URGENT HIRING: drivers needed, N250,000 per month. No CV, no interview. Pay N5,000 registration fee now to secure your slot.",
+   "pattern_source": "https://startupper.totalenergies.com/en/juries/jPLv_c9cYDD4m1XX-SIicg/participations/13814/vote"
+  },
+  {
+   "id": "j08",
+   "label": "legit",
+   "type": "job_invite",
+   "text": "Dear Adaeze, thank you for applying for the Accounts Assistant role. Your interview is on Tuesday at 11am at our office, 14 Adeola Odeku Street. There is no fee at any stage.",
+   "pattern_source": "everyday job message"
+  },
+  {
+   "id": "j09",
+   "label": "legit",
+   "type": "job_alert",
+   "text": "New job alert: Sales Representative, Ikeja. Salary N120,000. Requirements: OND, 1 year experience. Apply on the company careers page.",
+   "pattern_source": "everyday job message"
+  },
+  {
+   "id": "j10",
+   "label": "legit",
+   "type": "job_reply",
+   "text": "Hi, we received your CV for the internship. We will email shortlisted candidates for an online interview next week.",
+   "pattern_source": "everyday job message"
+  }
+ ]
+}

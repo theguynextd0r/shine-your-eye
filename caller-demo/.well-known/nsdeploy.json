@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "oja_corner",
+      "front_man": "oja_helper",
+      "aliases": [
+        "oja_corner",
+        "oja_helper"
+      ],
+      "url": "oja_corner"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

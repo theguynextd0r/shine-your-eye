@@ -1,0 +1,82 @@
+{
+  "brand": "Oja Corner (demo)",
+  "networks": [
+    {
+      "name": "oja_corner",
+      "front_man": "oja_helper",
+      "hocon": "./oja_corner.network.json",
+      "description": "Ask about the demo listings and jobs. Before you pay or apply, I can ask Shine Your Eye to check the message, after you agree.",
+      "tags": [
+        "agentified-website",
+        "demo",
+        "marketplace",
+        "classifieds",
+        "jobs"
+      ],
+      "sample_queries": [
+        "Is it safe to pay the seller of the smartphone?",
+        "Check the blender seller's message for scam signs.",
+        "Is the front desk job in Lekki real? Should I apply?",
+        "What does the smartphone cost and who is selling it?",
+        "Can you pay the seller for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers (Shine Your Eye), after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "oja_corner",
+    "front_man": "oja_helper",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6b2fa3"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "oja_corner",
+        "front_man": "oja_helper",
+        "aliases": [
+          "oja_corner",
+          "oja_helper"
+        ],
+        "url": "oja_corner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_listings"
+    ]
+  }
+}

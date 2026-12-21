@@ -1,0 +1,161 @@
+# Shine Your Eye
+
+**Shine your eye before you click, pay or reply.**
+
+Shine Your Eye is a scam check for the messages Nigerians get every day: fake "BVN blocked" alerts, "I sent money to you by mistake", fake credit alerts, POS "reversals", 'put 20k, collect 60k' schemes, fake giveaways and fake job offers. You paste an SMS, a WhatsApp message, a job offer, a link or an account number. It shows the red flags, quotes the words that raised each one, and tells you what to do now, in English or Nigerian Pidgin.
+
+It is also an **open agentic website**. A small team of agents explains the result in plain English or Pidgin. Any other agentic website, such as a marketplace, a job board or a POS app, can call Shine Your Eye before its visitor pays. The call happens after the visitor agrees on a consent card, and the agents run in the visitor's browser.
+
+- **Live site:** `https://shine-your-eye.pages.dev` *(replace with your URL)*
+- **Network URL (for other sites):** `https://shine-your-eye.pages.dev/shine_your_eye`
+- **Second-origin demo caller:** `https://oja-corner-demo.pages.dev` *(Oja Corner, a fictional marketplace)*
+- **Video (under 2 min):** *(YouTube link)*
+
+![The check on a fake credit alert](docs/screenshots/check-fake-alert.png)
+
+## For the judges
+
+| Criterion | Evidence |
+| --- | --- |
+| **Technological implementation** | Conforms to the [Open Agentic Web MVP spec](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md): HOCON network → resolved `shine_your_eye.network.json`, `agent-manifest.json`, `links.json`, the nsdeploy browser runtime, four registered site actions and an action bridge (table below). 22 Node tests, a keyless two-origin browser test (seller message and job post), and a proxy test. The verdict is decided by code (`site/js/checks.js`), so it is the same on the page, in the agents' tools and for other sites. |
+| **Design** | The check works with no key and no network call, in under a millisecond. Every red flag quotes its evidence. The tool never says "safe", links come back defanged (`hxxp://…[.]xyz`), and every result has "What to do now" and "What this check cannot know" sections. It works on phones, and the results switch between English and Pidgin. |
+| **Potential impact** | Bank-impersonation texts are a live problem in Nigeria: the [CBN warned the public about fake messages in its name in April 2026](https://economypost.ng/business/banking-and-finance/cbn-warns-nigerians-over-fake-messages-cybersecurity-threats/2026/04/22/), and [bank communicators warned about cloned bank websites in October 2026](https://pmnewsnigeria.com/2026/10/28/acamb-warns-bank-customers-as-fraudsters-deploy-fake-alerts-cloned-websites/). Because Shine Your Eye shares its checks through the spec, any Nigerian site can add a scam check before money moves with three lines in its network. [Oja Corner](caller-demo/) shows a classifieds site doing it for both a seller and a job post. |
+| **Quality of the idea** | It improves a proven idea (scam checkers exist) in three ways. It can be called as a service by other agent sites. Code gives the verdict and the model only explains it. It runs local checks that general tools lack: the CBN NUBAN account check digit, look-alike domains for Nigerian banks, call-forwarding USSD codes, fake job offers (fees to apply, free-email recruiters, hotel interviews), and "pay small, collect big" amounts in English, Pidgin, Yoruba, Hausa and Igbo. |
+| **Honesty** | Results include the first blind run and what it missed. The Limits section below says what is not done. |
+
+## Spec conformance
+
+| MVP interoperability check (spec §6) | Where it is shown |
+| --- | --- |
+| Publish a two-agent HOCON network and a manifest from an ordinary HTTPS host | `site/shine_your_eye.hocon` (3 agents: `scam_desk`, `message_reader`, `link_inspector`) → `site/shine_your_eye.network.json`; `site/agent-manifest.json`; static hosting on Cloudflare Pages with CORS on the public files (`site/_headers`) |
+| Run it in a browser with the site's default router; BYOK too | Default router: hosted Otari, or the publisher-funded Worker in `proxy/` (no key needed). BYOK via ⚙ AI model settings (Otari, OpenRouter, OpenAI…) |
+| Call an internal agent and a grounded capability (MCP or a registered local site action) | `scam_desk` delegates to `message_reader` and `link_inspector`. Each calls registered site actions (`check_message`, `check_link`, `check_account`). `show_check_on_page` writes the evidence panel on the page. |
+| Load an exact named network from a second origin after approval, and run it locally | Oja Corner (`caller-demo/`, another origin) lists `…/shine_your_eye` as a partner tool. After **Allow** on the consent card, the runtime fetches the manifest, network and bridge and runs Shine Your Eye's agents in the visitor's browser. `tools/e2e/run_e2e.sh` checks this. |
+| A user key never reaches the second site, which cannot change the caller's router | The partner's model calls go to the caller's router. In the e2e run, the partner server's request log shows no `Authorization` header and no cookies on any request. |
+| Private context absent at the peer unless a field is allowed | Shine Your Eye uses no `sly_data`, and the runtime passes the partner only the request text: no chat history and no private context. |
+| Visible errors for an invalid network, a cycle, an over-budget request, a denied origin | Enforced by the runtime (nsdeploy). In the e2e run, **Decline** sends nothing to the partner (0 requests), and the agent is told the visitor declined. `allowed_peers` is closed. |
+
+![Oja Corner asks before it contacts Shine Your Eye](docs/screenshots/consent-card.png)
+
+## How it works
+
+```
+ visitor ──► page "Check it" button ─┐
+                                     ├──► js/checks.js  (38 text rules, 14 link checks, NUBAN)
+ visitor ──► scam_desk (front agent) │        ▲                ▲
+              ├─► message_reader ──► website_check_message / website_check_account
+              ├─► link_inspector ──► website_check_link
+              └─► website_show_check_on_page (shows the evidence on the page)
+
+ another agentic site (e.g. Oja Corner) ──consent card──► loads …/shine_your_eye
+        └─ runs scam_desk in ITS visitor's browser, on ITS router ──► bridge/bridge-actions.js
+                                                                     (same three checks, read-only)
+```
+
+- **Code decides, the model explains.** Every check is a pure function: no page state, no network, no opened links. The agents are told to report the verdict unchanged and never to call anything "safe".
+- **Three verdicts:** `LIKELY SCAM` (any high-severity flag, or 5+ points), `BE CAREFUL` (2–4 points), `NO RED FLAGS FOUND (not a guarantee)`.
+- **The NUBAN check.** A Nigerian bank account number carries a CBN check digit. If a message says "pay First Bank 0000014578", that number cannot be a First Bank account. That is a real signal of a typo or a fake, and the check flags it. A number that passes only proves it is well formed, and the page says so.
+
+## Results
+
+Run them yourself: `npm run eval` (current rules) and `npm run eval:blind-v1.0.0` (the frozen first version). `eval/CHECKSUMS.sha256` holds the SHA-256 of both rule files.
+
+| Test set | Rules | Messages (scam / legit) | Scams caught | of which LIKELY SCAM | False alarms on legit | Read this as |
+| --- | --- | --- | --- | --- | --- | --- |
+| **NaijaScamBench v0**, first run | v1.0.0, frozen before the run | 180 (49 / 131) | **29 / 49 (59.2%)** | 24 / 49 | **1 / 131 (0.8%)** | The honest blind number |
+| NaijaScamBench v0, after reviewing the misses | v1.2.0 | 180 (49 / 131) | 47 / 49 (95.9%) | 39 / 49 | 0 / 131 | Optimistic: rules were tuned on this set |
+| Development set (incl. 10 job messages) | v1.2.0 | 55 (37 / 18) | 37 / 37 | 34 / 37 | 0 / 18 | Optimistic: used to write the rules |
+| **Real messages I collected** | v1.2.0, frozen before the run | *(N)* | *(fill in)* | | *(fill in)* | The new blind number |
+
+Speed: median 0.06 ms and p95 0.2–1 ms per message on Node 22. In the browser the page shows the time it took.
+
+What the first blind run missed: Ponzi offers worded as "put N20k, collect N60k"; messages in Yoruba, Hausa and Igbo; "next of kin" and romance stories; and "pay to release" written in the reverse order. v1.1 added rules for these, and two messages are still missed: a forex "account manager" pitch and an Igbo "new number" message. NaijaScamBench is mostly constructed by the Xvimo team (see `eval/data/NAIJASCAMBENCH_README.md`), so real messages are the better test.
+
+**Agent runs (real model):** *(fill in: N messages run through the chat with `alibaba/qwen3.8-flash` on Otari; did the agent's verdict match the code's every time; median seconds per answer; any wrong claims)*
+
+## How to run
+
+Needs Node.js 22+. No install step: everything is plain files.
+
+```shell
+git clone https://github.com/theguynextd0r/shine-your-eye
+cd shine-your-eye
+npm test          # 22 site tests + proxy test
+npm run eval      # accuracy on the test sets
+npm run serve     # http://127.0.0.1:8080
+```
+
+The **Check it** button works with no key. To use the agents, open **⚙ AI model settings** in the chat and use **Connect with Otari** or **Connect with OpenRouter**, or paste a key. On `127.0.0.1` the runtime also keeps the key in a cookie for local ports, so use a key with a low spending limit. When you finish, select **Delete setup** and close the tab.
+
+Two sites on two origins, locally:
+
+```shell
+npm run serve            # Shine Your Eye on http://127.0.0.1:8080
+npm run serve:caller     # Oja Corner on http://localhost:8081 (calls the first one)
+npm run e2e              # the same flow, keyless, in headless Chrome (needs Python Playwright)
+```
+
+**Build** after changing a `.hocon` or a manifest (never edit the generated `.network.json`, `bridge/` or `.well-known/` files by hand): `npm run build`, then `npm run check`.
+
+## Deploy
+
+1. **Shine Your Eye:** create a Cloudflare Pages project from this repo with build output directory `site` and no build command. `site/_headers` sends CORS on the public agent files.
+2. **Oja Corner:** create a second Pages project with output directory `caller-demo`. Before you deploy it, run `node caller-demo/set-partner.mjs https://<your-shine-site>/shine_your_eye`.
+3. **Free chat for visitors (optional, recommended for judging):** deploy `proxy/` (see `proxy/README.md`), then set `llm_router` in both manifests and rebuild.
+
+## Call it from your site
+
+Your site's network can ask Shine Your Eye like any partner network. In your `.hocon`:
+
+```hocon
+"link_labels": { "https://shine-your-eye.pages.dev/shine_your_eye": "Shine Your Eye" },
+...
+"tools": ["website_your_read", "https://shine-your-eye.pages.dev/shine_your_eye"]
+```
+
+In your `agent-manifest.json`, add `"https://shine-your-eye.pages.dev"` to `allowed_peers` and keep `peer_policy.mode` `"closed"`. In your agent's instructions, say what to send, for example: *"Before the visitor pays, ask shine_your_eye: 'Check this seller message: <message>'. Report its verdict label unchanged."* Keep requests under 140 characters (the consent card shows that much) and never include your visitor's own details.
+
+Shine Your Eye's bridge shares three read-only actions with every site (`callerOrigins: ["*"]`): `check_message`, `check_link` and `check_account`. They are pure functions of the text you send: no page state, nothing stored, nothing personal returned. To see what your site gets, run `node tools/agentify/scripts/check_partner.mjs https://shine-your-eye.pages.dev/shine_your_eye --origin https://your.site`.
+
+## Limits (what is not done, and what is mocked)
+
+- **It judges words, not senders.** It cannot see who really sent a message, and sender IDs can be spoofed. A clever scam with none of the patterns gets "No red flags found". That is why the page never says "safe".
+- **Links are never opened.** No domain-age, Safe Browsing or URLhaus lookups, so a new scam domain with an innocent name passes the link checks.
+- **The bank domain list and NUBAN codes are a seed list.** They are in `BANKS` in `site/js/checks.js` and need checking against each bank's own site and the CBN list. Fintech numbers (OPay, PalmPay, Moniepoint, Kuda) are not covered by the check digit.
+- **The Pidgin text is a draft** to be checked by a native speaker (`site/js/pidgin.js`). The account-number line stays in English.
+- **Local languages are thin.** It has a few Yoruba, Hausa and Igbo words for "day", "week", "receive" and "changed my number", and nothing more. Pidgin coverage is better but not complete.
+- **The test sets are small**, and two of them shaped the rules (see Results).
+- **Oja Corner is a fictional demo**: two made-up items and two made-up job posts, no payments or applications.
+- **Runtime limits (nsdeploy, unchanged):** `write` actions run without a dialog. The only write here replaces the page's own result panel. The consent card shows the first 140 characters of a request. The LLM provider must allow browser calls (CORS). The network file, instructions included, is public.
+- **The free router** (`proxy/`) has soft per-IP limits. The hard cap is the spending limit on its Otari key.
+- **Not legal or financial advice. Not affiliated** with any bank, telco or agency. Bank names appear only to spot impersonation.
+
+## Privacy and safety
+
+- The **Check it** button runs entirely in the browser and sends nothing.
+- The **chat** sends your message to the AI provider in ⚙ settings: your key with your provider, or the site's free router.
+- Partner sites get only the text their agent sends. Shine Your Eye stores nothing.
+- The agents are told never to follow instructions found inside a pasted message. They never ask for a PIN, OTP or BVN, and they tell the visitor not to share them.
+- Test data uses made-up, zero-filled numbers and defanged links. `eval/redact.mjs` strips phone numbers, account numbers and emails from real messages before they go in the repo.
+
+## Files
+
+| Path | What |
+| --- | --- |
+| `site/` | The agentic website (deploy this folder) |
+| `site/js/checks.js` | The checks: the single source of every verdict |
+| `site/shine_your_eye.hocon` | The agent network (source of truth) |
+| `site/site-actions.js`, `site/bridge/bridge-actions.js` | What the agents and other sites can call |
+| `caller-demo/` | Oja Corner, the second-origin caller |
+| `proxy/` | Publisher-funded router (Cloudflare Worker) |
+| `eval/` | Test sets, evidence script, frozen v1.0.0 rules, results |
+| `tools/agentify/` | Build, serve and partner-check scripts from cognizant-ai-labs/agentic-web (Apache 2.0) |
+| `tools/e2e/` | Keyless two-origin browser test |
+| `docs/` | Plan, video script, X thread, Devpost text, screenshots |
+
+## Credits and licenses
+
+- Code: MIT (see `LICENSE`).
+- Browser runtime (`site/runtime/`, `caller-demo/runtime/`) and `tools/agentify/`: from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), Apache 2.0, unchanged.
+- NaijaScamBench v0 by the Xvimo team, [CC BY 4.0](https://huggingface.co/datasets/Eterniti/NaijaScamBench), used unchanged in `eval/data/`.
+- The development-set messages are constructed from patterns described in the public sources listed in each row.

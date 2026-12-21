@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "oja_corner"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

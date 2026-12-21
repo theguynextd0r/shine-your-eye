@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.dev.vars
+eval/data/real_raw.json
+*.log
+.DS_Store

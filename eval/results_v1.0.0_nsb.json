@@ -1,0 +1,128 @@
+{
+  "checker": "1.0.0",
+  "node": "v22.23.5",
+  "date": "2026-12-20T18:09:53.459Z",
+  "reports": [
+    {
+      "set": "nsb",
+      "name": "NaijaScamBench v0 (independent, CC BY 4.0, held out)",
+      "messages": 180,
+      "scams": 49,
+      "legit": 131,
+      "accuracy": "88.3%",
+      "scamsCaught": "29/49 (59.2%)",
+      "scamsCaughtAsLikelyScam": "24/49 (49.0%)",
+      "falseAlarms": "1/131 (0.8%)",
+      "falseAlarmsAsLikelyScam": "0/131 (0.0%)",
+      "medianMs": 0.06,
+      "p95Ms": 0.32,
+      "misses": [
+        {
+          "kind": "missed scam",
+          "id": "X-121",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-123",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-124",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-127",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-128",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-129",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-130",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-131",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-133",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-135",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-148",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-151",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-154",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-156",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-157",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-159",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-163",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-166",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-167",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-168",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "false alarm",
+          "id": "X-251",
+          "verdict": "suspicious"
+        }
+      ]
+    }
+  ]
+}

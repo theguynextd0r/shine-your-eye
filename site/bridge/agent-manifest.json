@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "shine_your_eye"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

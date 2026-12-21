@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d1a22; background: #faf7fc; }
+a { color: #6b2fa3; }
+.wrap { width: min(1100px, 92vw); margin: 0 auto; }
+.top { background: #6b2fa3; color: #fff; padding: 14px 4vw; }
+.brand { margin: 0; font-weight: 800; font-size: 1.3rem; }
+.tag { font-size: 0.7em; font-weight: 600; background: #fff; color: #6b2fa3; border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: middle; }
+.banner { background: #fff4d6; border: 1px solid #e8c56a; border-radius: 10px; padding: 10px 14px; margin-top: 20px; }
+h1 { margin: 24px 0 12px; }
+h2.section { margin: 28px 0 12px; }
+.listings { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.listing { background: #fff; border: 1px solid #e3d9ec; border-radius: 14px; padding: 16px 18px; }
+.listing h3 { margin: 0 0 4px; }
+.seller { margin: 0 0 8px; color: #5b5463; }
+blockquote { margin: 0; padding: 10px 12px; background: #f4eefa; border-left: 4px solid #6b2fa3; border-radius: 8px; }
+.assistant { margin-top: 36px; }
+.assistant-note { font-size: 0.92em; color: #5b5463; }
+.foot { color: #5b5463; font-size: 0.9em; padding: 24px 0 40px; }
+#agent-app { --ns-font: system-ui, sans-serif; --ns-bg: #ffffff; --ns-fg: #1d1a22; --ns-primary: #6b2fa3; --ns-accent: #4b1f75; --ns-border: #e3d9ec; --ns-panelbg: #ffffff; --ns-msgbg: #f4eefa; --ns-muted: #5b5463; }
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 600px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app button { margin: 0; }
+#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+@media (max-width: 760px) { .listings, .assistant-panels { grid-template-columns: 1fr; } }
