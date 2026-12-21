@@ -133,3 +133,25 @@ test("well-known brands abroad: fake addresses flagged, real ones recognised", f
   assert.equal(ScamChecks.checkLink("https://www.amazon.com/orders").verdict, "no_red_flags_found");
   assert.equal(ScamChecks.checkLink("https://www.mtn.ng/5g").verdict, "no_red_flags_found");
 });
+
+test("'No red flags found' never comes with a red flag", function consistent() {
+  const texts = [
+    "Your Uber is arriving in 3 minutes. Look for a white Toyota Corolla.",
+    "Meeting in 10 minutes, see you soon.",
+    "http://example.com/menu",
+    "Your order will arrive in 2 hours.",
+  ];
+  for (const text of texts) {
+    const r = ScamChecks.checkMessage(text);
+    if (r.verdict === "no_red_flags_found") {
+      assert.deepEqual(r.findings.filter(function red(f) { return f.severity !== "info"; }), [], text);
+      for (const link of r.links) {
+        if (link.verdict === "no_red_flags_found") {
+          assert.deepEqual(link.findings.filter(function red(f) { return f.severity !== "info"; }), [], text);
+        }
+      }
+    }
+  }
+  assert.equal(ScamChecks.checkMessage("Your Uber is arriving in 3 minutes.").findings.length, 0);
+  assert.ok(ScamChecks.checkMessage("Your account will be blocked in 24 hours.").findings.some(function u(f) { return f.id === "urgency"; }));
+});

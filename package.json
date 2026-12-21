@@ -1,6 +1,6 @@
 {
   "name": "shine-your-eye",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Scam check for Nigerian SMS, WhatsApp messages, links and account numbers, as an open agentic website other sites can call.",
   "license": "MIT",
   "type": "module",

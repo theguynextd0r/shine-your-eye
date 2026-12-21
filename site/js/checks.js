@@ -10,7 +10,7 @@
  * Text, link and account-number checks for messages Nigerians receive by SMS or WhatsApp.
  */
 export class ScamChecks {
-  static VERSION = "1.4.0";
+  static VERSION = "1.4.1";
 
   /** Points per finding. A verdict comes from the total and from any high finding. */
   static POINTS = { high: 4, medium: 2, low: 1, info: 0 };
@@ -147,7 +147,7 @@ export class ScamChecks {
       severity: "low",
       title: "Rushes you",
       why: "A short deadline is meant to stop you checking with anyone.",
-      pattern: /\b(with)?in (the next )?\d{1,2} ?(hours?|hrs?|minutes?|mins?)\b|\b(immediately|urgent(ly)?|right now|act now|today only|final (notice|warning|reminder)|last chance|expires? (today|soon)|asap|before it'?s too late)\b/i,
+      pattern: /\bwithin (the next )?\d{1,2} ?(hours?|hrs?|minutes?|mins?)\b|\b(blocked|suspended|deactivated|disabled|closed|restricted|expires?|expired|deleted|lost|cancell?ed|forfeited|reversed|frozen)\b[^.\n]{0,20}?\bin (the next )?\d{1,2} ?(hours?|hrs?|minutes?|mins?)\b|\bin (the next )?\d{1,2} ?(hours?|hrs?|minutes?|mins?)\b[^.\n]{0,15}?\b(or|else|to avoid|before)\b|\b(immediately|urgent(ly)?|right now|act now|today only|final (notice|warning|reminder)|last chance|expires? (today|soon)|asap|before it'?s too late)\b/i,
     },
     {
       id: "update_details",
@@ -532,6 +532,9 @@ export class ScamChecks {
       anyHigh = anyHigh || link.verdict === "likely_scam";
     }
     const verdict = ScamChecks.verdictFor(score, anyHigh);
+    if (verdict === "no_red_flags_found") {
+      ScamChecks.softenSmallSigns(findings);
+    }
     const flagged = findings.filter(function real(f) { return f.severity !== "info"; });
     const linkFlags = links.filter(function bad(l) { return l.verdict !== "no_red_flags_found"; });
     return {
@@ -642,6 +645,9 @@ export class ScamChecks {
       anyHigh = anyHigh || finding.severity === "high";
     }
     const verdict = ScamChecks.verdictFor(points, anyHigh);
+    if (verdict === "no_red_flags_found") {
+      ScamChecks.softenSmallSigns(findings);
+    }
     return {
       link: ScamChecks.defang(raw),
       valid: true,
@@ -653,6 +659,22 @@ export class ScamChecks {
       findings: findings,
       opened: false,
     };
+  }
+
+  /**
+   * When the verdict is "no red flags found", a low sign on its own is not a red flag: show
+   * it as "good to know" so the page and the agents never list a red flag under that
+   * verdict. The score is unchanged.
+   *
+   * :param findings: The findings, changed in place.
+   */
+  static softenSmallSigns(findings) {
+    for (const finding of findings) {
+      if (finding.severity === "low") {
+        finding.severity = "info";
+        finding.smallSign = true;
+      }
+    }
   }
 
   /**
