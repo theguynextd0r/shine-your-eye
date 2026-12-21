@@ -25,4 +25,12 @@ assert.equal(used.status, 429);
 assert.match(await used.text(), /free AI allowance on this site is used up/);
 const pre = await worker.fetch(new Request("https://w.example/v1/chat/completions", { method: "OPTIONS", headers: { Origin: SITE } }), env);
 assert.equal(pre.headers.get("Access-Control-Allow-Origin"), SITE);
+// The AI binding gets every message's content as a string.
+let ran = null;
+const withAi = { ...env, AI: { run: async (model, input) => { ran = { model, input }; return { choices: [] }; } } };
+const toolTurn = new Request("https://w.example/v1/chat/completions", { method: "POST", headers: { Origin: SITE, "Content-Type": "application/json", "CF-Connecting-IP": "g" }, body: JSON.stringify({ model: "x", messages: [{ role: "user", content: [{ type: "text", text: "hi" }] }, { role: "assistant", content: null, tool_calls: [{ id: "1", type: "function", function: { name: "t", arguments: "{}" } }] }, { role: "tool", tool_call_id: "1", content: "{}" }] }) });
+assert.equal((await worker.fetch(toolTurn, withAi)).status, 200);
+assert.equal(ran.model, "@cf/openai/gpt-oss-120b");
+assert.deepEqual(ran.input.messages.map((m) => m.content), ["hi", "", "{}"]);
+assert.equal(ran.input.messages[1].tool_calls.length, 1);
 console.log("proxy tests: all passed");

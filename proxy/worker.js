@@ -111,6 +111,9 @@ export default {
  */
 async function runWithBinding(env, body, cors) {
   const { model, ...input } = body;
+  // The binding's schema wants every message's content as a string: the OpenAI format
+  // also allows null (an assistant turn that only calls tools) or a list of text parts.
+  input.messages = (input.messages || []).map(normalizeMessage);
   let result;
   try {
     result = await env.AI.run(model, input);
@@ -126,6 +129,18 @@ async function runWithBinding(env, body, cors) {
     return new Response(result, { status: 200, headers: { ...cors, "Content-Type": "text/event-stream", "Cache-Control": "no-store" } });
   }
   return json(result, 200, cors);
+}
+
+/** One chat message with its content as a plain string. */
+function normalizeMessage(message) {
+  const content = message.content;
+  if (typeof content === "string") {
+    return message;
+  }
+  if (Array.isArray(content)) {
+    return { ...message, content: content.map((part) => (typeof part === "string" ? part : part && part.text) || "").join("") };
+  }
+  return { ...message, content: content == null ? "" : JSON.stringify(content) };
 }
 
 /** Comma-separated setting as a list. */
