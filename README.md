@@ -138,7 +138,7 @@ Shine Your Eye's bridge shares three read-only actions with every site (`callerO
 - **It judges words, not senders.** It cannot see who really sent a message, and sender IDs can be spoofed. A clever scam with none of the patterns gets "No red flags found". That is why the page never says "safe".
 - **Links are never opened.** No domain-age, Safe Browsing or URLhaus lookups, so a new scam domain with an innocent name passes the link checks.
 - **The bank domain list and NUBAN codes were checked on 21 Dec 2026** (sources in `docs/BANK_SOURCES.md`) but will drift as banks merge and rename. Fintech numbers (OPay, PalmPay, Moniepoint, Kuda) are not covered by the check digit.
-- **Pidgin:** the verdicts, headings and main red-flag titles were checked by the author, a Lagos native speaker (21 Dec 2026). The longer explanation for each red flag was written by us and may read a little formal (`site/js/pidgin.js`). The account-number line stays in English.
+- **Pidgin:** the verdicts, headings and main red-flag titles were checked by the author, who is Nigerian and lives in Lagos (21 Dec 2026). The longer explanation for each red flag was written by us and may read a little formal (`site/js/pidgin.js`). The account-number line stays in English.
 - **Local languages are thin.** It has a few Yoruba, Hausa and Igbo words for "day", "week", "receive" and "changed my number", and nothing more. Pidgin coverage is better but not complete.
 - **The test sets are small**, and two of them shaped the rules (see Results).
 - **Oja Corner is a fictional demo**: two made-up items and two made-up job posts, no payments or applications.
