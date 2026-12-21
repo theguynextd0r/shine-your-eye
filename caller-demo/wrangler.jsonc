@@ -1,0 +1,10 @@
+// Cloudflare Workers static-assets deploy for this folder.
+// In the Cloudflare project: Root directory = caller-demo, Build command = (empty),
+// Deploy command = npx wrangler deploy
+{
+  "name": "oja-corner-demo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
