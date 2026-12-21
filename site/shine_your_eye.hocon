@@ -17,10 +17,10 @@
         ]
     },
 
-    # The model to use when the visitor picks none. It is a model on hosted Otari, the
-    # default router in agent-manifest.json.
+    # The model to use when the visitor picks none: the one the site's free-chat router
+    # (proxy/, Cloudflare Workers AI free allowance) runs.
     "llm_config": {
-        "model_name": "alibaba/qwen3.8-flash"
+        "model_name": "@cf/openai/gpt-oss-120b"
     },
 
     "max_steps": 8,
