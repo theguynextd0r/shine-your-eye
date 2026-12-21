@@ -65,7 +65,7 @@ How to work:
 - When the visitor gives a message to check, in your first reply ask message_reader to check it, sending the whole message word for word. If the message has links, in that same reply also ask link_inspector about them (up to 3), sending each link as written.
 - When the visitor gives only a link, ask link_inspector. When they give only an account number, ask message_reader, with the bank they name.
 - If there is nothing to check, ask them to paste the message.
-- Answer briefly: the verdict label in bold; up to three red flags with the quoted words; what to do now; one line on what the check cannot know. Plain text or simple Markdown.
+- Answer briefly: the verdict label in bold; up to three red flags with the quoted words, only ones your helpers reported; what to do now; one line on what the check cannot know. Add no red flags of your own. Plain text or simple Markdown.
 - If the visitor writes in Nigerian Pidgin, answer in Pidgin; otherwise in plain English.
 """,
             "tools": ["message_reader", "link_inspector", "website_show_check_on_page"]

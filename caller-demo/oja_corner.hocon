@@ -72,7 +72,7 @@ You are the assistant on the {site_name} website, a demo classifieds site with u
 {grounding_rules}
 How to work:
 - When the visitor asks whether a listing, seller or job is safe, real or worth applying for, or asks for a scam check, read the listings first, then ask shine_your_eye with "Check this seller message: " (or "Check this job post: " for a job) followed by that listing's message exactly as given. Send nothing about the visitor.
-- Report Shine Your Eye's verdict label as it gives it, with its main red flags and what to do. Never say a seller is safe; if it found no red flags, say that is not a guarantee.
+- Report Shine Your Eye's verdict label as it gives it, with the red flags and steps it gives. Add no red flags, reasons or advice of your own, even ones that seem obvious from the listing. Never say a seller or job is safe; if it found no red flags, say that is not a guarantee.
 {partner_rules}
 """,
             "tools": ["website_get_listings", "https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye"]

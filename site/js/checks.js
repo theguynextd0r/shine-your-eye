@@ -10,7 +10,7 @@
  * Text, link and account-number checks for messages Nigerians receive by SMS or WhatsApp.
  */
 export class ScamChecks {
-  static VERSION = "1.2.0";
+  static VERSION = "1.2.1";
 
   /** Points per finding. A verdict comes from the total and from any high finding. */
   static POINTS = { high: 4, medium: 2, low: 1, info: 0 };
@@ -23,7 +23,8 @@ export class ScamChecks {
   };
 
   /**
-   * Banks and fintechs. domains: their own websites (seed list, see README "Limits").
+   * Banks and fintechs. domains: their own websites, each checked on 21 Dec 2026 against the
+   * bank's own site, its official app listing or the CIBN bank directory (docs/BANK_SOURCES.md).
    * nuban: the 3-digit CBN bank code used by the NUBAN check digit, or null when the
    * institution uses the newer numbering this check does not cover.
    */
@@ -31,12 +32,12 @@ export class ScamChecks {
     { id: "access", name: "Access Bank", aliases: ["access bank", "accessbank", "access"], tokens: ["accessbank", "accessbankplc"], domains: ["accessbankplc.com"], nuban: "044" },
     { id: "ecobank", name: "Ecobank", aliases: ["ecobank"], tokens: ["ecobank"], domains: ["ecobank.com"], nuban: "050" },
     { id: "fidelity", name: "Fidelity Bank", aliases: ["fidelity bank", "fidelity"], tokens: ["fidelity", "fidelitybank"], domains: ["fidelitybank.ng"], nuban: "070" },
-    { id: "firstbank", name: "First Bank", aliases: ["first bank", "firstbank", "fbn"], tokens: ["firstbank", "firstbanknigeria", "fbn"], domains: ["firstbanknigeria.com"], nuban: "011" },
+    { id: "firstbank", name: "First Bank", aliases: ["first bank", "firstbank", "fbn"], tokens: ["firstbank", "firstbanknigeria", "fbn"], domains: ["firstbanknigeria.com", "firstbankgroup.com"], nuban: "011" },
     { id: "fcmb", name: "FCMB", aliases: ["fcmb", "first city monument"], tokens: ["fcmb"], domains: ["fcmb.com"], nuban: "214" },
     { id: "gtbank", name: "GTBank (Guaranty Trust)", aliases: ["gtbank", "gtb", "gtco", "guaranty trust"], tokens: ["gtbank", "gtco", "gtb", "guarantytrust"], domains: ["gtbank.com", "gtcoplc.com"], nuban: "058" },
     { id: "keystone", name: "Keystone Bank", aliases: ["keystone bank", "keystone"], tokens: ["keystone", "keystonebank"], domains: ["keystonebankng.com"], nuban: "082" },
     { id: "polaris", name: "Polaris Bank", aliases: ["polaris bank", "polaris"], tokens: ["polaris", "polarisbank"], domains: ["polarisbanklimited.com"], nuban: "076" },
-    { id: "stanbic", name: "Stanbic IBTC", aliases: ["stanbic ibtc", "stanbic"], tokens: ["stanbic", "stanbicibtc"], domains: ["stanbicibtcbank.com"], nuban: "221" },
+    { id: "stanbic", name: "Stanbic IBTC", aliases: ["stanbic ibtc", "stanbic"], tokens: ["stanbic", "stanbicibtc"], domains: ["stanbicibtcbank.com", "stanbicibtc.com"], nuban: "221" },
     { id: "sterling", name: "Sterling Bank", aliases: ["sterling bank", "sterling"], tokens: ["sterling", "sterlingbank"], domains: ["sterling.ng"], nuban: "232" },
     { id: "uba", name: "UBA", aliases: ["uba", "united bank for africa"], tokens: ["uba", "ubagroup"], domains: ["ubagroup.com"], nuban: "033" },
     { id: "union", name: "Union Bank", aliases: ["union bank", "unionbank"], tokens: ["unionbank", "unionbankng"], domains: ["unionbankng.com"], nuban: "032" },
@@ -46,7 +47,7 @@ export class ScamChecks {
     { id: "opay", name: "OPay", aliases: ["opay"], tokens: ["opay"], domains: ["opayweb.com"], nuban: null },
     { id: "palmpay", name: "PalmPay", aliases: ["palmpay", "palm pay"], tokens: ["palmpay"], domains: ["palmpay.com"], nuban: null },
     { id: "moniepoint", name: "Moniepoint", aliases: ["moniepoint"], tokens: ["moniepoint"], domains: ["moniepoint.com"], nuban: null },
-    { id: "kuda", name: "Kuda", aliases: ["kuda"], tokens: ["kuda", "kudabank"], domains: ["kuda.com"], nuban: null },
+    { id: "kuda", name: "Kuda", aliases: ["kuda"], tokens: ["kuda", "kudabank"], domains: ["kuda.com", "kudabank.com"], nuban: null },
   ];
 
   /** Government bodies scammers pretend to be. Their sites end in .gov.ng. */
