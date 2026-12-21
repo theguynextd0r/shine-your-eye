@@ -1,0 +1,306 @@
+{
+  "name": "Real messages collected by the author",
+  "note": "Received on the author's own phone number (SMS), 2025-2026. Phone numbers, account numbers and emails redacted by this script; names, one-time codes and investor/pension IDs hidden by hand before saving. Labels confirmed by the author; when unsure, the message was left out. Locked by checksum before the checker was run.",
+  "messages": [
+    {
+      "id": "r01",
+      "label": "scam",
+      "type": "delivery_lookalike",
+      "text": "Dear Customer Your CardParcel is prepared for shipping; please enter a valid address to get your package delivered. hxxps://app[.]kuda[.]com[.]eway-sports[.]com",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r02",
+      "label": "scam",
+      "type": "job_whatsapp",
+      "text": "hjio: You have been selected for a great opportunity to work at home. receive your daily salary 50000 . Detail: hxxps://wa[.]me/[PHONE]",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r03",
+      "label": "scam",
+      "type": "job_whatsapp",
+      "text": "Your Job request has been approved with a salary of 20000Naira per day. Contact information: hxxps://wa[.]me/[PHONE]",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r04",
+      "label": "scam",
+      "type": "job_whatsapp",
+      "text": "Hello, you have been selected to work from home. Daily salary 65000+Nair please contact me: hxxps://wa[.]me/[PHONE]",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r05",
+      "label": "scam",
+      "type": "loan_link",
+      "text": "Dear customer, Click hxxps://bit[.]ly/3mrwaZH to get your loan up to N250,000. Easy access & quick disbursement.",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r06",
+      "label": "scam",
+      "type": "job_whatsapp",
+      "text": "Do you have a minute?Come here for an easy work,you can earn 60000 Naira a day without any money input,contact me on wsapp for more details: wa[.]me/[PHONE]",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r07",
+      "label": "scam",
+      "type": "job_whatsapp",
+      "text": "Hi,Your CV has passed. You can get 68000 in a day. for details: hxxps://wa[.]me/[PHONE]",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r08",
+      "label": "scam",
+      "type": "job_whatsapp",
+      "text": "Dear, Human Resources recommends your information, 18000-58000naira/day. Please contact us as soon as possible: hxxps://wa[.]me/[PHONE]",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r09",
+      "label": "scam",
+      "type": "job_whatsapp",
+      "text": "Dear, your job request has been successful and the salary is 68000 Naira per day. Contact information: hxxps://wa[.]me/[PHONE]",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r10",
+      "label": "scam",
+      "type": "job_whatsapp",
+      "text": "Congratulation ,you can get NGN16000 daily for online remote work . For more details please visit wa[.]me/[PHONE]",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r11",
+      "label": "scam",
+      "type": "fake_loan_approved",
+      "text": "Sir, the 29,000 money you applied for has been approved online, please enter the app to confirm: hxxps://bit[.]ly/3EOXWG9",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r12",
+      "label": "scam",
+      "type": "loan_app_promo",
+      "text": "PASA LOAN\nYou are eligible to a loan of 50k-100k instantly when you register with this your number\nhxxps://play[.]google[.]com/store/apps/details?id=com[.]pride[.]pasa",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r13",
+      "label": "scam",
+      "type": "loan_app_promo",
+      "text": "Good day, my name is kaima ...I am a telemarketing agent....Enjoy N10,000 to N50,000 Loans on PASA APP instantly when you register with this your phone number[.]Duration 14 and 21 days\n\nhxxps://play[.]google[.]com/store/apps/details?id=com[.]pride[.]pasa",
+      "received": "2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r14",
+      "label": "scam",
+      "type": "reward_bait",
+      "text": "(WinZaro) Your Weekly reward 9,705.00 NGN received now. A/C: [ACCOUNT], Claim Due: 2026-10-22 24:00,  Check at hxxps://bit[.]ly/3UBuv4J",
+      "received": "2026-10",
+      "channel": "sms",
+      "seenBeforeBlindRun": true,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r15",
+      "label": "legit",
+      "type": "church_message",
+      "text": "Hello Beloved.\nTrust you are doing great?\n\nI believed you are bless,and you know you are a Light bearer,and not just the freshers alone.\nIt also means whatever God has imputed in you or given to you,you should use it for his Glory. If it's not giving God glory, then, it is not light. Matthew 5:16\nStay safe and bless.\nHappy Sunday to you once again.",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r16",
+      "label": "legit",
+      "type": "vendor_notice",
+      "text": "Dear Valued Customer, \n\nDue to the serious spike in the prices of commodities, RV will not be restocking until March. \n\nThanks for your understanding.",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r17",
+      "label": "legit",
+      "type": "fintech_promo",
+      "text": "Ambassador [NAME]\nApplication to join the Ambassadors community is now open! cowrywise[.]com/ambassadors\n\nBenefits: Internship, Scholarship, Branded Merchandise, Career Support, and MANY MORE!\n\nIf you know anyone who will benefit greatly from this as a STUDENT or a RECENT GRADUATE kindly inform them now.",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r18",
+      "label": "legit",
+      "type": "telco_notice",
+      "text": "You have 50MB left in your Data Bundle. Stay connected by dialing *312# or get 20% BONUS data when you click hxxps://bit[.]ly/2XIWTnO and buy from My Airtel app",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r19",
+      "label": "legit",
+      "type": "church_message",
+      "text": "Pst [NAME]: I want to let you know that what is coming is better than what you lost by the special grace of God because you are a living seed. #[CHURCH]",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r20",
+      "label": "legit",
+      "type": "telco_promo",
+      "text": "Not yet on the 5G Network? Get 100GB free when you purchase the MTN 5G router today. Visit www[.]shop[.]mtn[.]ng/5g to order now or the nearest MTN store close to you.",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r21",
+      "label": "legit",
+      "type": "church_event",
+      "text": "Hey Family Member! You're invited to Church Carol on 20th of this month at [VENUE]\n It's completely FREE and packed with amazing experiences you won't want to miss!\n Save the date & bring your friends - we can't wait to see you there!",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r22",
+      "label": "legit",
+      "type": "personal",
+      "text": "Bro this is [NAME]. We've started the call. ",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r23",
+      "label": "legit",
+      "type": "loyalty_points",
+      "text": "Thank you for your recent patronage of [AMOUNT] , [NAME]\n\nAvail Points: [N]. \nRedeemable point: 100.00",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r24",
+      "label": "legit",
+      "type": "stock_alert",
+      "text": "X-Alert: CSCS-NSE Trade [DATE]; Dear [NAME]; A/C: [ACCOUNT] with [BROKER]; Sell [STOCK] [N] Units @ N [AMOUNT] .",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r25",
+      "label": "legit",
+      "type": "otp",
+      "text": "Your Tinder code is [CODE] @tinder[.]com #[CODE]",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r26",
+      "label": "legit",
+      "type": "pension_balance",
+      "text": "Dear [NAME] ([ACCOUNT]),\nYour RSA Balance as at 30-Sep-2026 is N[AMOUNT].\nFor info: [PHONE]",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r27",
+      "label": "legit",
+      "type": "debit_alert",
+      "text": "Acct:**[ACCOUNT]\nDR:N[AMOUNT]\nDesc: ONB TRF TO [NAME] **[ACCOUNT] - [BANK]\nDT:19/NOV/26 22:33 PM\nBal:N[AMOUNT]CR",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r28",
+      "label": "legit",
+      "type": "otp",
+      "text": "BC Verification code: [CODE]. Location: Nigeria. Don't recognize this request? Change your password now.",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r29",
+      "label": "legit",
+      "type": "food_promo",
+      "text": "Your N3,000 voucher is waiting, and FREE delivery is back with 5FOR5 (till 6PM)! You never use am? At this hour? Black Friday don start! Order NOW on Chowdeck!",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    },
+    {
+      "id": "r30",
+      "label": "legit",
+      "type": "debit_alert",
+      "text": "Txn:DR\nAc:2XX..98X\nAmt:NGN [AMOUNT]\nDes:USSD-NIP/To [NAME]/[PHONE]\nDate:08-12-2026 16:22\nBal:NGN [AMOUNT]\nLoan? Dial *919*28#",
+      "received": "2025-2026",
+      "channel": "sms",
+      "seenBeforeBlindRun": false,
+      "accountFailedClaimedBank": false
+    }
+  ]
+}

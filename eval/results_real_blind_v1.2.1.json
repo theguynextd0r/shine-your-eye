@@ -1,0 +1,94 @@
+{
+  "checker": "1.2.1",
+  "node": "v22.23.5",
+  "date": "2026-12-21T13:15:31.757Z",
+  "reports": [
+    {
+      "set": "dev",
+      "name": "Development set (constructed, used to write the rules)",
+      "messages": 55,
+      "scams": 37,
+      "legit": 18,
+      "accuracy": "100.0%",
+      "scamsCaught": "37/37 (100.0%)",
+      "scamsCaughtAsLikelyScam": "34/37 (91.9%)",
+      "falseAlarms": "0/18 (0.0%)",
+      "falseAlarmsAsLikelyScam": "0/18 (0.0%)",
+      "medianMs": 0.16,
+      "p95Ms": 1.31,
+      "misses": []
+    },
+    {
+      "set": "real",
+      "name": "Real messages on the author's phone (blind: not seen before the run)",
+      "messages": 29,
+      "scams": 13,
+      "legit": 16,
+      "accuracy": "89.7%",
+      "scamsCaught": "11/13 (84.6%)",
+      "scamsCaughtAsLikelyScam": "1/13 (7.7%)",
+      "falseAlarms": "1/16 (6.3%)",
+      "falseAlarmsAsLikelyScam": "0/16 (0.0%)",
+      "medianMs": 0.11,
+      "p95Ms": 0.24,
+      "misses": [
+        {
+          "kind": "missed scam",
+          "id": "r12",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "r13",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "false alarm",
+          "id": "r18",
+          "verdict": "suspicious"
+        }
+      ]
+    },
+    {
+      "set": "real_seen",
+      "name": "Real messages checked by hand before the blind run (reported apart)",
+      "messages": 1,
+      "scams": 1,
+      "legit": 0,
+      "accuracy": "100.0%",
+      "scamsCaught": "1/1 (100.0%)",
+      "scamsCaughtAsLikelyScam": "0/1 (0.0%)",
+      "falseAlarms": "0/0 (n/a)",
+      "falseAlarmsAsLikelyScam": "0/0 (n/a)",
+      "medianMs": 0.19,
+      "p95Ms": 0.19,
+      "misses": []
+    },
+    {
+      "set": "nsb",
+      "name": "NaijaScamBench v0 (independent, CC BY 4.0; blind for v1.0.0 only, rules tuned on it from v1.1.0)",
+      "messages": 180,
+      "scams": 49,
+      "legit": 131,
+      "accuracy": "98.9%",
+      "scamsCaught": "47/49 (95.9%)",
+      "scamsCaughtAsLikelyScam": "39/49 (79.6%)",
+      "falseAlarms": "0/131 (0.0%)",
+      "falseAlarmsAsLikelyScam": "0/131 (0.0%)",
+      "medianMs": 0.09,
+      "p95Ms": 0.23,
+      "misses": [
+        {
+          "kind": "missed scam",
+          "id": "X-166",
+          "verdict": "no_red_flags_found"
+        },
+        {
+          "kind": "missed scam",
+          "id": "X-168",
+          "verdict": "no_red_flags_found"
+        }
+      ]
+    }
+  ]
+}

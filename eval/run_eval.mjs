@@ -32,7 +32,10 @@ function loadSets() {
   const real = join(DATA, "real_set.json");
   if (existsSync(real)) {
     const parsed = JSON.parse(readFileSync(real, "utf8"));
-    sets.push({ key: "real", name: "Real messages collected by the author (held out)", messages: parsed.messages });
+    const blind = parsed.messages.filter(function notSeen(m) { return !m.seenBeforeBlindRun; });
+    const seen = parsed.messages.filter(function wasSeen(m) { return m.seenBeforeBlindRun; });
+    sets.push({ key: "real", name: "Real messages on the author's phone (blind: not seen before the run)", messages: blind });
+    if (seen.length) sets.push({ key: "real_seen", name: "Real messages checked by hand before the blind run (reported apart)", messages: seen });
   }
   const nsb = join(DATA, "naijascambench_v0.csv");
   if (existsSync(nsb)) {
