@@ -8,7 +8,7 @@ Replace everything in *(brackets)* with your own facts. Don't claim anything you
 
 - Under **two minutes** (judges need not watch past 2:00). Aim for 1:50.
 - Shows the project **running in a web browser**.
-- **You explain it on camera**: your face must appear, not only your voice.
+- **You explain it yourself**: the rules say the video "should include the Entrant explaining the Project". Your own recorded voice over the screen does that; your face is not required. No AI or text-to-speech voice.
 - Uploaded to **YouTube, public**, link in the submission form.
 - **No third-party trademarks or copyrighted material** without permission: no bank, telco or brand names or logos on screen (the Oja listings and the credit-alert example are free of them; don't show the BVN, 'mistake transfer' or job examples, account-number results, the AI settings screen or other sites), no music, no news clips or logos.
 - Spoken words: say "a bank" or "the central bank", not a bank's name.
@@ -20,11 +20,11 @@ About 250 spoken words. Practise with the site open. If you run long, cut the li
 | Time | On screen | You say |
 | --- | --- | --- |
 | 0:00–0:12 | Live site. Paste the fake credit alert example ("kindly release the goods and send back the excess"), click **Check it**. The red LIKELY SCAM panel appears. | "A 'buyer' sends me this credit alert and asks me to release the goods and send back the excess. Shine Your Eye says: likely scam. It's the overpayment trick, and it shows the exact words." |
-| 0:12–0:24 | **Face on camera**, then the "What to do now" list. | "I'm *(name)*, a security builder in Lagos. In April, Nigeria's central bank warned the public about fake messages sent in its name. *(If true: a short real story of someone you know.)* Fake alerts, 'mistake transfers', 'put 20k, collect 60k': everybody's family WhatsApp has seen them." |
+| 0:12–0:24 | The "What to do now" list (voice only). | "I'm *(name)*, a security builder in Lagos. In April, Nigeria's central bank warned the public about fake messages sent in its name. *(If true: a short real story of someone you know.)* Fake alerts, 'mistake transfers', 'put 20k, collect 60k': everybody's family WhatsApp has seen them." |
 | 0:24–0:50 | Chat. Paste the Pidgin giveaway message. The agents panel shows Scam Desk → Message Reader → Link Inspector. Pidgin answer. | "You can also ask the agent team, in English or Pidgin. It's one Open Agentic Web network: the Scam Desk hands off to a Message Reader and a Link Inspector. But the verdict always comes from code, the same checks as the button. The AI explains; it never decides, and it never calls anything safe." |
 | 0:50–1:22 | Switch to **Oja Corner** (show the different address). Ask "Is it safe to pay the seller of the smartphone?" The consent card appears; click **Allow**. The verdict comes back. | "This is the part I care most about. Oja Corner is a different website. Before a buyer pays, its agent asks Shine Your Eye. The spec's consent card shows exactly what will be sent. I allow it, and Shine Your Eye's agents run right here, in my browser, on this site's model: the partner never gets a key. The verdict: likely scam. A fee to 'release' the phone, and an account number that fails the bank's check digit." |
 | 1:22–1:42 | README Results table. | "I tested it honestly. On the independent NaijaScamBench, my first blind run caught 59% of scams with under one percent false alarms. After fixing what it missed, 96%, but that's tuned, so I tested again on *(N)* real messages from my own phone: *(X)* caught, *(Y)* false alarms." |
-| 1:42–1:55 | **Face on camera**, then the "For other agentic websites" section. | "It's open source. Any Nigerian site can add a scam check before money moves with three lines. Shine your eye before you click, pay or reply." |
+| 1:42–1:55 | The "For other agentic websites" section (voice only). | "It's open source. Any Nigerian site can add a scam check before money moves with three lines. Shine your eye before you click, pay or reply." |
 
 Recording tips: 1080p screen capture at 125% browser zoom. Hide bookmarks and other tabs. Use a phone mic close to your mouth in a quiet room. No music. Don't show bank logos or a bank app.
 
