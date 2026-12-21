@@ -1,7 +1,7 @@
 {
-  "checker": "1.3.0",
+  "checker": "1.4.0",
   "node": "v22.23.5",
-  "date": "2026-12-21T13:19:19.108Z",
+  "date": "2026-12-21T13:25:42.218Z",
   "reports": [
     {
       "set": "dev",
@@ -14,8 +14,8 @@
       "scamsCaughtAsLikelyScam": "34/37 (91.9%)",
       "falseAlarms": "0/18 (0.0%)",
       "falseAlarmsAsLikelyScam": "0/18 (0.0%)",
-      "medianMs": 0.23,
-      "p95Ms": 1.95,
+      "medianMs": 0.26,
+      "p95Ms": 6.55,
       "misses": []
     },
     {
@@ -29,8 +29,8 @@
       "scamsCaughtAsLikelyScam": "10/13 (76.9%)",
       "falseAlarms": "1/16 (6.3%)",
       "falseAlarmsAsLikelyScam": "0/16 (0.0%)",
-      "medianMs": 0.13,
-      "p95Ms": 0.26,
+      "medianMs": 0.22,
+      "p95Ms": 0.32,
       "misses": [
         {
           "kind": "false alarm",
@@ -50,8 +50,8 @@
       "scamsCaughtAsLikelyScam": "1/1 (100.0%)",
       "falseAlarms": "0/0 (n/a)",
       "falseAlarmsAsLikelyScam": "0/0 (n/a)",
-      "medianMs": 1.95,
-      "p95Ms": 1.95,
+      "medianMs": 0.58,
+      "p95Ms": 0.58,
       "misses": []
     },
     {
@@ -65,8 +65,8 @@
       "scamsCaughtAsLikelyScam": "39/49 (79.6%)",
       "falseAlarms": "0/131 (0.0%)",
       "falseAlarmsAsLikelyScam": "0/131 (0.0%)",
-      "medianMs": 0.12,
-      "p95Ms": 0.29,
+      "medianMs": 0.14,
+      "p95Ms": 0.46,
       "misses": [
         {
           "kind": "missed scam",

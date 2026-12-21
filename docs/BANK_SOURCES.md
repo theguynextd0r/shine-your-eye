@@ -34,3 +34,12 @@ are not covered.
 
 Left out on purpose: `sterlingbankng.com` (Sterling's old address; current owner not
 confirmed), `fidelitybankplc.com` (named by one directory only).
+
+## Other well-known names (link checks only)
+
+`ScamChecks.BRANDS` lists 25 companies whose names scam links often borrow: Nigerian
+telcos and shops (MTN, Airtel, Glo, Jumia, NIPOST) and big names abroad (Amazon, Apple,
+PayPal, Netflix, Microsoft, Google, Facebook, Instagram, WhatsApp, DHL, FedEx, UPS, USPS,
+Royal Mail, the IRS, Chase, Wells Fargo, Bank of America, Coinbase, Binance). Their main
+web addresses are widely known and were not re-checked one by one like the banks above.
+They only decide two things: "this is X's own address" and "this address borrows X's name".

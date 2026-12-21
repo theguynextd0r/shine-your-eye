@@ -41,7 +41,7 @@ It is also an **open agentic website**. A small team of agents explains the resu
 
 ```
  visitor ──► page "Check it" button ─┐
-                                     ├──► js/checks.js  (41 text rules, 14 link checks, NUBAN)
+                                     ├──► js/checks.js  (44 text rules, 14 link checks, NUBAN)
  visitor ──► scam_desk (front agent) │        ▲                ▲
               ├─► message_reader ──► website_check_message / website_check_account
               ├─► link_inspector ──► website_check_link
@@ -64,15 +64,17 @@ Run them yourself: `npm run eval` (current rules), `npm run eval:blind-v1.0.0` a
 | --- | --- | --- | --- | --- | --- | --- |
 | **NaijaScamBench v0**, first run | v1.0.0, frozen before the run | 180 (49 / 131) | **29 / 49 (59.2%)** | 24 / 49 | **1 / 131 (0.8%)** | The honest blind number |
 | **Real SMS on my own phone**, first run | v1.2.1, frozen; set locked by checksum before the run | 29 (13 / 16) | **11 / 13** | **1 / 13** | **1 / 16** (BE CAREFUL) | The honest blind number on real messages |
-| Real SMS on my own phone, after reviewing the misses | v1.3.0 | 29 (13 / 16) | 13 / 13 | 10 / 13 | 1 / 16 (BE CAREFUL) | Optimistic: rules were tuned on this set |
-| NaijaScamBench v0, after reviewing the misses | v1.3.0 | 180 (49 / 131) | 47 / 49 (95.9%) | 39 / 49 | 0 / 131 | Optimistic: rules were tuned on this set |
-| Development set (incl. 10 job messages) | v1.3.0 | 55 (37 / 18) | 37 / 37 | 34 / 37 | 0 / 18 | Optimistic: used to write the rules |
+| Real SMS on my own phone, after reviewing the misses | v1.4.0 | 29 (13 / 16) | 13 / 13 | 10 / 13 | 1 / 16 (BE CAREFUL) | Optimistic: rules were tuned on this set |
+| NaijaScamBench v0, after reviewing the misses | v1.4.0 | 180 (49 / 131) | 47 / 49 (95.9%) | 39 / 49 | 0 / 131 | Optimistic: rules were tuned on this set |
+| Development set (incl. 10 job messages) | v1.4.0 | 55 (37 / 18) | 37 / 37 | 34 / 37 | 0 / 18 | Optimistic: used to write the rules |
 
 Speed: median 0.06 ms and p95 0.2–1 ms per message on Node 22. In the browser the page shows the time it took.
 
 What the first blind run missed: Ponzi offers worded as "put N20k, collect N60k"; messages in Yoruba, Hausa and Igbo; "next of kin" and romance stories; and "pay to release" written in the reverse order. v1.1 added rules for these, and two messages are still missed: a forex "account manager" pitch and an Igbo "new number" message. NaijaScamBench is mostly constructed by the Xvimo team (see `eval/data/NAIJASCAMBENCH_README.md`), so real messages are the better test.
 
-**The real set** (`eval/data/real_set.json`) is every scam and every ordinary text I copied from my own phone on 21 Dec 2026: 13 scams (mostly fake "₦60,000 a day" WhatsApp jobs, plus loan and lookalike-link texts) and 16 ordinary texts (bank debits, OTPs, pension, telco, church, friends). Numbers, names and codes are hidden. One more scam, a "weekly reward… claim now" text, was checked on the site by hand before the run, so it is reported apart and not counted. What the blind run showed: it caught 11 of 13, but 10 only as BE CAREFUL, and mostly because of the WhatsApp link rather than the offer itself; it missed both loan-app texts; and it gave BE CAREFUL to a genuine Airtel text with a bit.ly link. v1.3.0 added three rules (job offers you never applied for that pay per day through a chat, unasked-for loan offers with a link or "register with this your number", and "money waiting, claim it through a link"), checked against look-alike genuine messages in `site/tests/checks.test.mjs`. The Airtel false alarm is kept on purpose: the site cannot see the sender, scammers copy telco wording, and "buy in the app, not through a link" is still the right advice. 29 messages from one phone is a small set; new messages collected from now on are a fair blind test of v1.3.0.
+**The real set** (`eval/data/real_set.json`) is every scam and every ordinary text I copied from my own phone on 21 Dec 2026: 13 scams (mostly fake "₦60,000 a day" WhatsApp jobs, plus loan and lookalike-link texts) and 16 ordinary texts (bank debits, OTPs, pension, telco, church, friends). Numbers, names and codes are hidden. One more scam, a "weekly reward… claim now" text, was checked on the site by hand before the run, so it is reported apart and not counted. What the blind run showed: it caught 11 of 13, but 10 only as BE CAREFUL, and mostly because of the WhatsApp link rather than the offer itself; it missed both loan-app texts; and it gave BE CAREFUL to a genuine Airtel text with a bit.ly link. v1.3.0 added three rules (job offers you never applied for that pay per day through a chat, unasked-for loan offers with a link or "register with this your number", and "money waiting, claim it through a link"), checked against look-alike genuine messages in `site/tests/checks.test.mjs`. The Airtel false alarm is kept on purpose: the site cannot see the sender, scammers copy telco wording, and "buy in the app, not through a link" is still the right advice. 29 messages from one phone is a small set; new messages collected from now on are a fair blind test of the current rules.
+
+**Scams from abroad.** Judges outside Nigeria will paste the scams they know, so v1.4.0 also knows 25 well-known names abroad and at home (Amazon, Apple, PayPal, USPS, DHL, MTN, Airtel and others, `docs/BANK_SOURCES.md`) and three common patterns: "payment approved, call this number if it wasn't you", a parcel problem fixed through a link, and "you won, claim it through a link". `node eval/qa/judge_smoke.mjs` runs 15 common foreign scam texts and 10 ordinary texts we wrote for this check (not a measured result): all 15 scams are flagged (13 as LIKELY SCAM) and none of the 10 ordinary texts are.
 
 **Agent runs (real model):** *(fill in: N messages run through the chat with `alibaba/qwen3.8-flash` on Otari; did the agent's verdict match the code's every time; median seconds per answer; any wrong claims)*
 

@@ -10,7 +10,7 @@
  * Text, link and account-number checks for messages Nigerians receive by SMS or WhatsApp.
  */
 export class ScamChecks {
-  static VERSION = "1.3.0";
+  static VERSION = "1.4.0";
 
   /** Points per finding. A verdict comes from the total and from any high finding. */
   static POINTS = { high: 4, medium: 2, low: 1, info: 0 };
@@ -48,6 +48,39 @@ export class ScamChecks {
     { id: "palmpay", name: "PalmPay", aliases: ["palmpay", "palm pay"], tokens: ["palmpay"], domains: ["palmpay.com"], nuban: null },
     { id: "moniepoint", name: "Moniepoint", aliases: ["moniepoint"], tokens: ["moniepoint"], domains: ["moniepoint.com"], nuban: null },
     { id: "kuda", name: "Kuda", aliases: ["kuda"], tokens: ["kuda", "kudabank"], domains: ["kuda.com", "kudabank.com"], nuban: null },
+  ];
+
+  /**
+   * Well-known companies and agencies that scam links borrow, in Nigeria and abroad. Only
+   * the link checks use them (whose address is real, which address borrows a name); they
+   * have no account-number check. Names match as whole words in the address.
+   */
+  static BRANDS = [
+    { id: "mtn", name: "MTN", tokens: ["mtn", "mtnng", "mymtn"], domains: ["mtn.ng", "mtn.com", "mtnonline.com"] },
+    { id: "airtel", name: "Airtel", tokens: ["airtel", "myairtel"], domains: ["airtel.com.ng", "airtel.com", "airtel.africa", "airtel.in"] },
+    { id: "glo", name: "Glo", tokens: ["gloworld", "globacom"], domains: ["gloworld.com"] },
+    { id: "jumia", name: "Jumia", tokens: ["jumia"], domains: ["jumia.com.ng", "jumia.com"] },
+    { id: "nipost", name: "NIPOST", tokens: ["nipost"], domains: ["nipost.gov.ng"] },
+    { id: "amazon", name: "Amazon", tokens: ["amazon", "amzn"], domains: ["amazon.com", "amazon.co.uk", "amazon.de", "amazon.ca", "amazon.in", "amzn.to", "amazonaws.com", "media-amazon.com"] },
+    { id: "apple", name: "Apple", tokens: ["apple", "appleid", "icloud", "itunes"], domains: ["apple.com", "icloud.com"] },
+    { id: "paypal", name: "PayPal", tokens: ["paypal"], domains: ["paypal.com", "paypal.me"] },
+    { id: "netflix", name: "Netflix", tokens: ["netflix"], domains: ["netflix.com"] },
+    { id: "microsoft", name: "Microsoft", tokens: ["microsoft", "office365", "outlook", "hotmail", "msft"], domains: ["microsoft.com", "live.com", "outlook.com", "office.com", "office365.com"] },
+    { id: "google", name: "Google", tokens: ["google", "gmail"], domains: ["google.com", "gmail.com", "google.com.ng", "youtube.com"] },
+    { id: "facebook", name: "Facebook / Meta", tokens: ["facebook", "fb"], domains: ["facebook.com", "fb.com", "meta.com", "fb.me"] },
+    { id: "instagram", name: "Instagram", tokens: ["instagram"], domains: ["instagram.com"] },
+    { id: "whatsapp", name: "WhatsApp", tokens: ["whatsapp"], domains: ["whatsapp.com", "wa.me", "whatsapp.net"] },
+    { id: "dhl", name: "DHL", tokens: ["dhl"], domains: ["dhl.com", "dhl.de"] },
+    { id: "fedex", name: "FedEx", tokens: ["fedex"], domains: ["fedex.com"] },
+    { id: "ups", name: "UPS", tokens: ["ups"], domains: ["ups.com"] },
+    { id: "usps", name: "USPS", tokens: ["usps"], domains: ["usps.com"] },
+    { id: "royalmail", name: "Royal Mail", tokens: ["royalmail"], domains: ["royalmail.com"] },
+    { id: "irs", name: "the IRS", tokens: ["irs"], domains: ["irs.gov"] },
+    { id: "chase", name: "Chase", tokens: ["chase"], domains: ["chase.com"] },
+    { id: "wellsfargo", name: "Wells Fargo", tokens: ["wellsfargo"], domains: ["wellsfargo.com"] },
+    { id: "bofa", name: "Bank of America", tokens: ["bankofamerica", "bofa"], domains: ["bankofamerica.com"] },
+    { id: "coinbase", name: "Coinbase", tokens: ["coinbase"], domains: ["coinbase.com"] },
+    { id: "binance", name: "Binance", tokens: ["binance"], domains: ["binance.com"] },
   ];
 
   /** Government bodies scammers pretend to be. Their sites end in .gov.ng. */
@@ -139,6 +172,7 @@ export class ScamChecks {
       why: "You cannot win a promo, grant or giveaway you never entered. The 'prize' is bait for a fee or your details.",
       pattern: /\b(congratulations?|congrats|you (have|'ve) (won|been selected|emerged)|you don win|lucky (winner|customer|number|subscriber)|giveaway|grand prize|cash prize|promo (winner|reward)|(selected|chosen) (for|as) (a |an |the )?(winner|beneficiary|recipient))\b/i,
       also: /\b(claim|prize|reward|won|win|grant|beneficiar\w*|promo|cash|airtime|gift)\b/i,
+      needs: ["unofficialLink", "phone", "money"],
     },
     {
       id: "upfront_fee",
@@ -213,8 +247,8 @@ export class ScamChecks {
       severity: "high",
       title: "A job you never applied for, paying a lot per day, through a chat",
       why: "Texts saying you were 'selected', your 'CV passed' or 'HR recommends you', with ₦20,000 to ₦70,000 a day for easy or home work and a WhatsApp contact, are task scams: small payouts first, then 'deposits' you never get back.",
-      pattern: /\byou (have been|'ve been|are|were) (selected|chosen|shortlisted)\b[^.\n]{0,40}?\b(work|job|opportunit\w*|position|role)\b|\byour (job |work )?(request|application|cv|resume)\b[^.\n]{0,25}?\b(approved|successful|passed|accepted)\b|\b(human resources|hr)\b[^.\n]{0,15}?\brecommends?\b|\b(work (at|from) home|remote work|online (remote )?work|online job|easy work|easy job)\b/i,
-      also: /(₦|ngn|n)?\s?\d[\d,]{3,}(\s?-\s?(₦|ngn|n)?\s?\d[\d,]{3,})?\+?\s?(k\b|naira|nair\b|ngn)?\s?(\/\s?day|per day|a day|in a day|each day|every day|daily)\b|\b(daily (salary|income|pay|earnings?)|salary)\b[^.\n]{0,25}?\d[\d,]{3,}/i,
+      pattern: /\byou (have been|'ve been|are|were) (selected|chosen|shortlisted)\b[^.\n]{0,40}?\b(work|job|opportunit\w*|position|role)\b|\byour (job |work )?(request|application|cv|resume)\b[^.\n]{0,25}?\b(approved|successful|passed|accepted)\b|\b(human resources|hr)\b[^.\n]{0,15}?\brecommends?\b|\b((work|working) (at|from) home|remote work|online (remote )?work|online job|easy work|easy job)\b/i,
+      also: /((₦|ngn|n|\$|£|€|usd)\s?\d[\d,]{2,}|\d[\d,]{3,})(\s?-\s?(₦|ngn|n|\$|£|€)?\s?\d[\d,]{2,})?\+?\s?(k\b|naira|nair\b|ngn|dollars?|usd|pounds?)?\s?(\/\s?day|per day|a day|in a day|each day|every day|daily)\b|\b(daily (salary|income|pay|earnings?)|salary)\b[^.\n]{0,25}?\d[\d,]{2,}/i,
       needs: ["link", "phone"],
     },
     {
@@ -234,6 +268,31 @@ export class ScamChecks {
       pattern: /\b(reward|bonus|winnings|prize|cash ?back|refund|payout|grant)\b(?:[^.\n]|\.(?=\d)){0,40}?\b(received|credited|waiting|is ready|available|has been (sent|credited|added|approved|released))\b/i,
       also: /\b(claim|check (it )?(at|here|now)|click|redeem|withdraw)\b/i,
       needs: ["link"],
+    },
+    {
+      id: "prize_claim_link",
+      severity: "high",
+      title: "Says you won and must claim it through a link",
+      why: "A prize you never entered, claimed through a link that is not the company's own website, is a trap for your card details, your login or a 'delivery fee'.",
+      pattern: /\b(you (have |'ve )?won|you are (a |the |our )?(lucky )?winner|you (have |'ve )?been selected (as|for) (a |the )?(winner|prize|reward))\b/i,
+      also: /\b(claim|click|redeem|collect|tap)\b/i,
+      needs: ["unofficialLink"],
+    },
+    {
+      id: "callback_bait",
+      severity: "medium",
+      title: "Reports a payment or login you did not make and gives a number or link to 'fix' it",
+      why: "A fake 'payment approved' or 'new login' alert makes you call or click in a panic. The 'support line' then asks for your codes or for a 'refund' transfer. Check in your bank's or the company's own app instead.",
+      pattern: /\b(if|in case) (this|it) (was|wasn'?t|is|isn'?t) (not )?(you|your doing|made by you|authori[sz]ed by you)\b|\bdid(n'?t| not) (make|authori[sz]e|request|initiate) (this|it|the)\b|\bnot you\?/i,
+      also: /\b(call|ring|contact|dial|reach)\b[^\n]{0,30}?(\+\d[\d\s().-]{8,}\d|\b0(?!700)[789][01]\d[\d\s-]{7,}\d|\b1[\s-]?8\d\d[\s-]?\d{3}[\s-]?\d{4})|\b(click|tap|visit|go to|log ?in at)\b[^\n]{0,30}?(https?:\/\/|www\.|bit\.ly)/i,
+    },
+    {
+      id: "delivery_problem_link",
+      severity: "medium",
+      title: "A parcel 'problem' that you must fix through a link",
+      why: "Fake courier texts (DHL, USPS, NIPOST and others) say a parcel is stuck or the address is wrong, then take your card details for a small 'redelivery' or 'customs' fee.",
+      pattern: /\b(package|parcel|shipment|delivery|item|cardparcel)\b[^.\n]{0,40}?\b(could not|couldn'?t|cannot|can'?t|was unable to|failed to|unable to) be delivered\b|\b(held|on hold|pending|stuck) (at|in) (the )?customs\b|\bredelivery\b|\breschedule (your )?delivery\b|\b(incomplete|invalid|valid|wrong) (delivery )?address\b|\bprepared for shipping\b/i,
+      needs: ["unofficialLink"],
     },
     {
       id: "contact_number_for_bank",
@@ -428,6 +487,10 @@ export class ScamChecks {
     const authorities = ScamChecks.AUTHORITIES.filter(function named(a) { return a.pattern.test(body); });
     const context = {
       body: body,
+      // Same text with the dot inside numbers such as 2.99 or 5,000.00 swapped for a
+      // look-alike, same-length character, so rules that stop at a full stop do not stop
+      // inside an amount. Quotes still come from body: the positions are the same.
+      ruleBody: body.replace(/(\d)\.(?=\d)/g, "$1\u2024"),
       hasLink: urls.length > 0,
       hasUnofficialLink: urls.some(ScamChecks.isUnofficial),
       hasPhone: phones.length > 0,
@@ -523,7 +586,8 @@ export class ScamChecks {
     const add = function add(id, severity, title, why) {
       findings.push({ id: id, severity: severity, title: title, why: why, quote: host.replace(/\./g, "[.]") });
     };
-    if (official) {
+    const onFreeHost = ScamChecks.FREE_HOSTS.some(function hosted(h) { return host === h || host.endsWith(`.${h}`); });
+    if (official && !onFreeHost) {
       add("official_domain", "info", `This is ${official.name}'s own website address`, "The address is right, but a real address in a message can still be part of a trick. Never type your PIN or OTP on a page you reached from a message: open the app yourself.");
     } else if (isGov) {
       add("government_domain", "info", "This is a Nigerian government website address (.gov.ng)", "The address is a real government domain. Still, do not pay fees or enter card details from a link someone sent you.");
@@ -671,18 +735,19 @@ export class ScamChecks {
     }
     const flags = rule.pattern.flags.includes("g") ? rule.pattern.flags : `${rule.pattern.flags}g`;
     const pattern = new RegExp(rule.pattern.source, flags);
-    let match = pattern.exec(ctx.body);
+    const text = ctx.ruleBody || ctx.body;
+    let match = pattern.exec(text);
     while (match) {
-      const before = ctx.body.slice(Math.max(0, match.index - 40), match.index);
+      const before = text.slice(Math.max(0, match.index - 40), match.index);
       if (!rule.notAfter || !rule.notAfter.test(before)) {
         break;
       }
-      match = pattern.exec(ctx.body);
+      match = pattern.exec(text);
     }
     if (!match) {
       return null;
     }
-    if (rule.also && !rule.also.test(ctx.body)) {
+    if (rule.also && !rule.also.test(text)) {
       return null;
     }
     if (rule.needs && !rule.needs.some(function present(n) { return (n === "link" && ctx.hasLink) || (n === "phone" && ctx.hasPhone) || (n === "money" && ctx.hasMoney) || (n === "unofficialLink" && ctx.hasUnofficialLink); })) {
@@ -867,7 +932,7 @@ export class ScamChecks {
 
   /** The bank whose own domain this is, or null. */
   static officialFor(owner) {
-    return ScamChecks.BANKS.find(function own(b) { return b.domains.includes(owner); }) || null;
+    return ScamChecks.BANKS.concat(ScamChecks.BRANDS).find(function own(b) { return b.domains.includes(owner); }) || null;
   }
 
   /** A bank or agency whose name the host borrows, or null. */
@@ -880,6 +945,11 @@ export class ScamChecks {
         if (hit && !bank.domains.includes(owner)) {
           return bank;
         }
+      }
+    }
+    for (const brand of ScamChecks.BRANDS) {
+      if (!brand.domains.includes(owner) && brand.tokens.some(function word(token) { return words.includes(token); })) {
+        return brand;
       }
     }
     for (const authority of ScamChecks.AUTHORITIES) {

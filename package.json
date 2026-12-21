@@ -1,6 +1,6 @@
 {
   "name": "shine-your-eye",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Scam check for Nigerian SMS, WhatsApp messages, links and account numbers, as an open agentic website other sites can call.",
   "license": "MIT",
   "type": "module",
@@ -17,6 +17,7 @@
     "serve": "node tools/agentify/scripts/serve_site.mjs site --port 8080 --open-as 127.0.0.1",
     "serve:caller": "node tools/agentify/scripts/serve_site.mjs caller-demo --port 8081 --open-as localhost",
     "e2e": "bash tools/e2e/run_e2e.sh",
-    "eval:blind-v1.2.1": "node eval/run_eval.mjs --checks eval/versions/checks_v1.2.1.js --set real"
+    "eval:blind-v1.2.1": "node eval/run_eval.mjs --checks eval/versions/checks_v1.2.1.js --set real",
+    "qa:abroad": "node eval/qa/judge_smoke.mjs"
   }
 }

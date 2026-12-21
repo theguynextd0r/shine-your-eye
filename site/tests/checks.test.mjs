@@ -109,3 +109,27 @@ test("1.3.0 rules leave look-alike genuine messages alone", function lookAlikes(
     assert.notEqual(r.verdict, "likely_scam", text);
   }
 });
+
+test("1.4.0 rules leave look-alike genuine messages alone", function lookAlikes() {
+  const fine = [
+    "Your PayPal payment of $20.00 to John was sent. If this wasn't you, visit paypal.com",
+    "We couldn't deliver your parcel today. Reschedule at dhl.com or call our office.",
+    "Congratulations! You won the office raffle. Collect your prize from HR on Friday.",
+    "I'm working from home today, call me at 2pm.",
+    "Debit Alert! Amt: NGN12,500.00 Desc: POS. If you did not authorize this transaction, call 0700 482 2658.",
+    "Your Amazon order has shipped. Track it at https://www.amazon.com/gp/your-orders",
+    "Your Apple ID was used to sign in on a new iPhone. If this was you, ignore this message.",
+    "MTN: You have won 1GB in the Y'ello Bonanza! Check https://www.mtn.ng/promo to see the winners list.",
+  ];
+  for (const text of fine) {
+    const r = ScamChecks.checkMessage(text);
+    assert.equal(r.verdict, "no_red_flags_found", text + " -> " + r.findings.map(function id(f) { return f.id; }).join(","));
+  }
+});
+
+test("well-known brands abroad: fake addresses flagged, real ones recognised", function brands() {
+  assert.equal(ScamChecks.checkLink("https://appleid-support-verify.com").verdict, "likely_scam");
+  assert.equal(ScamChecks.checkLink("usps-redelivery-help.com/track").verdict, "likely_scam");
+  assert.equal(ScamChecks.checkLink("https://www.amazon.com/orders").verdict, "no_red_flags_found");
+  assert.equal(ScamChecks.checkLink("https://www.mtn.ng/5g").verdict, "no_red_flags_found");
+});
