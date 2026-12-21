@@ -28,7 +28,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://127.0.0.1:8080"
+    "https://shine-your-eye.theguynextdoor0210.workers.dev"
   ],
   "peer_policy": {
     "mode": "closed",

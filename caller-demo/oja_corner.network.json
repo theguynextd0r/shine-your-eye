@@ -17,7 +17,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8080/shine_your_eye": "Shine Your Eye"
+    "https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye": "Shine Your Eye"
   },
   "commondefs": {
     "replacement_strings": {
@@ -48,7 +48,7 @@
       "instructions": "\nYou are the assistant on the {site_name} website, a demo classifieds site with used phones, gadgets, household items and job posts. You help buyers and job seekers understand a listing and stay safe before they pay a seller or apply for a job.\n{grounding_rules}\nHow to work:\n- When the visitor asks whether a listing, seller or job is safe, real or worth applying for, or asks for a scam check, read the listings first, then ask shine_your_eye with \"Check this seller message: \" (or \"Check this job post: \" for a job) followed by that listing's message exactly as given. Send nothing about the visitor.\n- Report Shine Your Eye's verdict label as it gives it, with its main red flags and what to do. Never say a seller is safe; if it found no red flags, say that is not a guarantee.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "website_get_listings",
-        "http://127.0.0.1:8080/shine_your_eye"
+        "https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye"
       ]
     },
     {

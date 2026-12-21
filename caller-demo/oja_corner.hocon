@@ -24,7 +24,7 @@
     },
 
     "link_labels": {
-        "http://127.0.0.1:8080/shine_your_eye": "Shine Your Eye"
+        "https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye": "Shine Your Eye"
     },
 
     "commondefs": {
@@ -92,7 +92,7 @@ How to work:
 {partner_rules}
 {cruse_rules}
 """,
-            "tools": ["website_get_listings", "http://127.0.0.1:8080/shine_your_eye"]
+            "tools": ["website_get_listings", "https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye"]
         }
     ]
 }

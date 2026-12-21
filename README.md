@@ -6,9 +6,9 @@ Shine Your Eye is a scam check for the messages Nigerians get every day: fake "B
 
 It is also an **open agentic website**. A small team of agents explains the result in plain English or Pidgin. Any other agentic website, such as a marketplace, a job board or a POS app, can call Shine Your Eye before its visitor pays. The call happens after the visitor agrees on a consent card, and the agents run in the visitor's browser.
 
-- **Live site:** `https://shine-your-eye.pages.dev` *(replace with your URL)*
-- **Network URL (for other sites):** `https://shine-your-eye.pages.dev/shine_your_eye`
-- **Second-origin demo caller:** `https://oja-corner-demo.pages.dev` *(Oja Corner, a fictional marketplace)*
+- **Live site:** `https://shine-your-eye.theguynextdoor0210.workers.dev`
+- **Network URL (for other sites):** `https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye`
+- **Second-origin demo caller:** `https://oja-corner-demo.theguynextdoor0210.workers.dev` *(Oja Corner, a fictional classifieds site)*
 - **Video (under 2 min):** *(YouTube link)*
 
 ![The check on a fake credit alert](docs/screenshots/check-fake-alert.png)
@@ -108,14 +108,14 @@ npm run e2e              # the same flow, keyless, in headless Chrome (needs Pyt
 Your site's network can ask Shine Your Eye like any partner network. In your `.hocon`:
 
 ```hocon
-"link_labels": { "https://shine-your-eye.pages.dev/shine_your_eye": "Shine Your Eye" },
+"link_labels": { "https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye": "Shine Your Eye" },
 ...
-"tools": ["website_your_read", "https://shine-your-eye.pages.dev/shine_your_eye"]
+"tools": ["website_your_read", "https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye"]
 ```
 
-In your `agent-manifest.json`, add `"https://shine-your-eye.pages.dev"` to `allowed_peers` and keep `peer_policy.mode` `"closed"`. In your agent's instructions, say what to send, for example: *"Before the visitor pays, ask shine_your_eye: 'Check this seller message: <message>'. Report its verdict label unchanged."* Keep requests under 140 characters (the consent card shows that much) and never include your visitor's own details.
+In your `agent-manifest.json`, add `"https://shine-your-eye.theguynextdoor0210.workers.dev"` to `allowed_peers` and keep `peer_policy.mode` `"closed"`. In your agent's instructions, say what to send, for example: *"Before the visitor pays, ask shine_your_eye: 'Check this seller message: <message>'. Report its verdict label unchanged."* Keep requests under 140 characters (the consent card shows that much) and never include your visitor's own details.
 
-Shine Your Eye's bridge shares three read-only actions with every site (`callerOrigins: ["*"]`): `check_message`, `check_link` and `check_account`. They are pure functions of the text you send: no page state, nothing stored, nothing personal returned. To see what your site gets, run `node tools/agentify/scripts/check_partner.mjs https://shine-your-eye.pages.dev/shine_your_eye --origin https://your.site`.
+Shine Your Eye's bridge shares three read-only actions with every site (`callerOrigins: ["*"]`): `check_message`, `check_link` and `check_account`. They are pure functions of the text you send: no page state, nothing stored, nothing personal returned. To see what your site gets, run `node tools/agentify/scripts/check_partner.mjs https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye --origin https://your.site`.
 
 ## Limits (what is not done, and what is mocked)
 

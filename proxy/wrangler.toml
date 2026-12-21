@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 # Your two Pages sites, exactly (scheme + host, no trailing slash).
-ALLOWED_ORIGINS = "https://shine-your-eye.pages.dev,https://oja-corner-demo.pages.dev"
+ALLOWED_ORIGINS = "https://shine-your-eye.theguynextdoor0210.workers.dev,https://oja-corner-demo.theguynextdoor0210.workers.dev"
 # Only the model the networks name.
 ALLOWED_MODELS = "alibaba/qwen3.8-flash"
 UPSTREAM_BASE = "https://api.otari.ai/api/v1"
