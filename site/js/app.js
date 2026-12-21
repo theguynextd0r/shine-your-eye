@@ -58,6 +58,18 @@ export class ShineYourEyePage {
     if (!result.ok) {
       input.setCustomValidity(result.reason);
       input.reportValidity();
+      // Do not leave an earlier verdict on screen next to an empty box.
+      const panel = this.doc.getElementById("check-result");
+      if (panel) {
+        panel.replaceChildren();
+        const note = this.doc.createElement("p");
+        note.className = "check-note";
+        note.textContent = this.lang === "pcm" ? "Abeg paste the message, link or account number first, make we check am." : result.reason;
+        panel.append(note);
+        panel.hidden = false;
+        panel.removeAttribute("data-verdict");
+      }
+      this.lastCheck = null;
       return;
     }
     input.setCustomValidity("");
