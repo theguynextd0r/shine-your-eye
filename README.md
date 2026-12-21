@@ -76,7 +76,18 @@ What the first blind run missed: Ponzi offers worded as "put N20k, collect N60k"
 
 **Scams from abroad.** Judges outside Nigeria will paste the scams they know, so v1.4.0 also knows 25 well-known names abroad and at home (Amazon, Apple, PayPal, USPS, DHL, MTN, Airtel and others, `docs/BANK_SOURCES.md`) and three common patterns: "payment approved, call this number if it wasn't you", a parcel problem fixed through a link, and "you won, claim it through a link". `node eval/qa/judge_smoke.mjs` runs 15 common foreign scam texts and 10 ordinary texts we wrote for this check (not a measured result): all 15 scams are flagged (14 as LIKELY SCAM) and none of the 10 ordinary texts are.
 
-**Agent runs (real model):** *(fill in: N messages run through the chat with `alibaba/qwen3.8-flash` on Otari; did the agent's verdict match the code's every time; median seconds per answer; any wrong claims)*
+**Agent runs on the live sites (real model, 21 Dec 2026):** `@cf/openai/gpt-oss-120b` through the free-chat router, no key, in a desktop browser. Answers took about 15–30 seconds.
+
+| Site | Question | Code's verdict | Agent's answer |
+| --- | --- | --- | --- |
+| Shine Your Eye | Fake GTBank "account blocked, update BVN" text with a lookalike link | LIKELY SCAM | LIKELY SCAM, 3 quoted red flags, steps |
+| Shine Your Eye | Ordinary "Your Uber is arriving in 3 minutes" text | NO RED FLAGS FOUND | First run listed "Rushes you" under that verdict (the code had a low sign for "in 3 minutes"). Fixed in v1.4.1: deadlines only, and small signs never show as red flags. Re-run: NO RED FLAGS FOUND, red flags: none |
+| Shine Your Eye | Pidgin: "Abeg check this one…" with a fake "CV passed, ₦68,000 a day" WhatsApp job | LIKELY SCAM | LIKELY SCAM, answered partly in Pidgin |
+| Oja Corner → Shine Your Eye | "Should I pay the seller of the used smartphone?" (Allow) | LIKELY SCAM | LIKELY SCAM from Shine Your Eye, after the consent card |
+| Oja Corner | "Is the front desk job safe?" (Decline) | not asked | First run: nothing was sent, but Oja's agent gave a verdict of its own. Fixed: it now says the post was not checked and gives one general tip. Re-run confirmed |
+| Oja Corner → Shine Your Eye | "Is the blender seller okay?" (Allow) | NO RED FLAGS FOUND | NO RED FLAGS FOUND, "not a guarantee" |
+
+In every run the verdict label matched the code. After Decline, no request reached Shine Your Eye. A real model is not fully predictable: wording and the number of steps vary between runs, which is why the verdict comes from code.
 
 ## How to run
 
