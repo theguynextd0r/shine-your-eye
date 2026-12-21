@@ -9,7 +9,7 @@ export const LISTINGS = [
     title: "Used smartphone, 128 GB, with charger",
     price: "N180,000",
     seller: "Gadget Plug Lekki (demo seller)",
-    sellerMessage: "Customs is holding it. Send N5,000 clearance fee to release it, then pay N180,000 to First Bank 0000014578.",
+    sellerMessage: "Customs is holding it. Send N5,000 clearance fee to release it, then pay the N180,000 balance into the account I will send you.",
   },
   {
     id: "blender-2l",
@@ -25,7 +25,7 @@ export const LISTINGS = [
     title: "Front desk officer, Lekki",
     price: "Salary not stated",
     seller: "Bright Star Services (demo employer)",
-    sellerMessage: "Front desk officer needed in Lekki. Pay N7,500 for your interview form to Access Bank 0000000000.",
+    sellerMessage: "Front desk officer needed in Lekki. Pay N7,500 for your interview form into our account before Friday.",
   },
   {
     id: "job-sales-rep",

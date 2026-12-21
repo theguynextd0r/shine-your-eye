@@ -7,7 +7,7 @@ import { PIDGIN_UI, pidginFinding, pidginLine, pidginSummary } from "./pidgin.js
 const EXAMPLES = [
   { label: "Fake 'BVN blocked' alert with a link", text: "Your account will be blocked within 24 hours. Click here to verify your BVN: http://gtbank-bvn-update[.]xyz/login" },
   { label: "'I sent money by mistake'", text: "Good evening, I mistakenly transferred N50,000 to your account instead of my brother's. Please kindly send it back to 0000000000 First Bank, I beg you in God's name." },
-  { label: "Fake credit alert from a 'buyer'", text: "Acct:0000014579 Amt:NGN250,000.00 CR Desc:TRF FROM CHINEDU Avail Bal:NGN251,300.50. Customer, kindly release the goods and send back the excess N50,000." },
+  { label: "Fake credit alert from a 'buyer'", text: "Acct:**4579 Amt:NGN250,000.00 CR Desc:TRF FROM CHINEDU Avail Bal:NGN251,300.50. Customer, kindly release the goods and send back the excess N50,000." },
   { label: "Pidgin giveaway", text: "Congrats you don win 1 million naira for the Christmas giveaway! Click wa[.]me/2348100000003 to claim your reward before e expire today." },
   { label: "'Put 20k, collect 60k'", text: "Abeg no dull yourself o! Put N20k today, collect N60k next week. Plenty people don cash out. Slot don almost finish, DM admin sharp sharp." },
   { label: "Fake job offer", text: "Congratulations, you have been shortlisted for the position of Customer Service Officer. Pay N7,500 for your interview form to 0000000000 Access Bank before Friday." },

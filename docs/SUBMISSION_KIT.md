@@ -4,6 +4,15 @@ Replace everything in *(brackets)* with your own facts. Don't claim anything you
 
 ---
 
+## 0. Video rules from the Official Rules (check each before uploading)
+
+- Under **two minutes** (judges need not watch past 2:00). Aim for 1:50.
+- Shows the project **running in a web browser**.
+- **You explain it on camera**: your face must appear, not only your voice.
+- Uploaded to **YouTube, public**, link in the submission form.
+- **No third-party trademarks or copyrighted material** without permission: no bank, telco or brand names or logos on screen (the Oja listings and the credit-alert example are free of them; don't show the BVN, 'mistake transfer' or job examples, account-number results, the AI settings screen or other sites), no music, no news clips or logos.
+- Spoken words: say "a bank" or "the central bank", not a bank's name.
+
 ## 1. Video script (read it in your own voice; target 1:50)
 
 About 250 spoken words. Practise with the site open. If you run long, cut the lines marked *[cut if long]*.
