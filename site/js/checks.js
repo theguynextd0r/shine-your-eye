@@ -662,6 +662,73 @@ export class ScamChecks {
   }
 
   /**
+   * The same result, trimmed for the agents: what they report (verdict, quoted red flags,
+   * steps, limits) without the long explanations the page shows. Agents read every word
+   * of a tool result on every later step, so this keeps each question cheap.
+   *
+   * :param result: A result from checkMessage, checkLink or checkAccount.
+   * :returns: A smaller object with the same verdict and evidence.
+   */
+  static forAgents(result) {
+    function flag(f) {
+      return { title: f.title, quote: f.quote, severity: f.severity };
+    }
+    function split(findings) {
+      const list = findings || [];
+      return {
+        redFlags: list.filter(function red(f) { return f.severity !== "info"; }).map(flag),
+        goodToKnow: list.filter(function info(f) { return f.severity === "info"; }).map(function title(f) { return f.title; }),
+      };
+    }
+    function account(a) {
+      const out = { number: a.number, wellFormed: a.wellFormed };
+      if (a.claimedBank) {
+        out.claimedBank = a.claimedBank;
+        out.matchesClaimedBank = a.matchesClaimedBank;
+      }
+      if (a.couldBeCommercialBanks) {
+        out.couldBeCommercialBanks = a.couldBeCommercialBanks;
+      }
+      if (a.looksLikePhoneNumber) {
+        out.looksLikePhoneNumber = true;
+      }
+      out.note = a.matchesClaimedBank === false
+        ? `Fails the CBN check digit for ${a.claimedBank}: made up or mistyped. The check cannot show who owns an account.`
+        : "Passing only means the number is well formed. The check cannot show who owns the account.";
+      return out;
+    }
+    if (result && result.number !== undefined && result.wellFormed !== undefined) {
+      return account(result);
+    }
+    const out = {
+      verdict: result.verdict,
+      verdictLabel: result.verdictLabel,
+      summary: result.summary,
+    };
+    if (result.findings) {
+      Object.assign(out, split(result.findings));
+    }
+    if (result.links && result.links.length) {
+      out.links = result.links.map(function link(l) {
+        return Object.assign({ link: l.link, verdictLabel: l.verdictLabel }, split(l.findings));
+      });
+    }
+    if (result.link && !result.links) {
+      out.link = result.link;
+    }
+    if (result.accounts && result.accounts.length) {
+      out.accounts = result.accounts.map(account);
+    }
+    if (result.whatToDo) {
+      out.whatToDo = result.whatToDo;
+    }
+    if (result.cannotKnow) {
+      out.cannotKnow = result.cannotKnow.slice(0, 2);
+    }
+    return out;
+  }
+
+  /**
    * When the verdict is "no red flags found", a low sign on its own is not a red flag: show
    * it as "good to know" so the page and the agents never list a red flag under that
    * verdict. The score is unchanged.

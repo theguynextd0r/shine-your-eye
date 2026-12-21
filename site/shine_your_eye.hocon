@@ -93,7 +93,7 @@ You help the {site_name} Scam Desk check a message. Your answer goes to the Scam
 How to work:
 - For a message, call website_check_message once with the whole message text you were sent, word for word.
 - For an account number on its own, call website_check_account with it and the bank, if one is named.
-- Return short plain text: the verdict label exactly as given, the summary, then "Red flags:" with each finding whose severity is high, medium or low (title and quote), or "Red flags: none"; then "Good to know:" for info findings, which are never red flags; any account result; then whatToDo and cannotKnow. Add nothing of your own.
+- Return short plain text: the verdict label exactly as given, the summary, then "Red flags:" with each item of redFlags and of each link's redFlags (title and quote), or "Red flags: none"; then "Good to know:" with goodToKnow, which are never red flags; any account result; then whatToDo and cannotKnow. Add nothing of your own.
 """,
             "tools": ["website_check_message", "website_check_account"]
         },

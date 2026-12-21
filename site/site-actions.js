@@ -27,7 +27,7 @@ class SiteActions {
   static checkMessageAction() {
     return {
       name: "check_message",
-      description: "Run Shine Your Eye's scam checks on a whole SMS or WhatsApp message and return the verdict (likely_scam, suspicious or no_red_flags_found), its label, a summary, each red flag with the quoted words and reason, each link and account number found, what to do now and what the check cannot know. The verdict is decided by this code; report it unchanged. Changes nothing and opens no link.",
+      description: "Run Shine Your Eye's scam checks on a whole message. Returns the verdict label, a summary, red flags with quoted words, good-to-know notes, links, account numbers, steps (whatToDo) and limits (cannotKnow). The code decides the verdict; report it unchanged. Opens no link.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -37,7 +37,7 @@ class SiteActions {
           text: { type: "string", minLength: 1, maxLength: 6000, description: "The full message exactly as the visitor received it." },
         },
       },
-      execute: function run(args) { return App.checks.checkMessage(args.text); },
+      execute: function run(args) { return App.checks.forAgents(App.checks.checkMessage(args.text)); },
     };
   }
 
@@ -45,7 +45,7 @@ class SiteActions {
   static checkLinkAction() {
     return {
       name: "check_link",
-      description: "Check one link by how it is written, without opening it: borrowed bank or agency names, misspellings, shorteners, free hosts, cheap endings, raw IP addresses. Returns the owner domain, each finding and a verdict. Links come back defanged with [.]; show them that way.",
+      description: "Check one link by how it is written, without opening it. Returns its verdict label and red flags. Links come back defanged with [.]; show them that way.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -55,7 +55,7 @@ class SiteActions {
           link: { type: "string", minLength: 3, maxLength: 2000, description: "One link from the message, as written." },
         },
       },
-      execute: function run(args) { return App.checks.checkLink(args.link); },
+      execute: function run(args) { return App.checks.forAgents(App.checks.checkLink(args.link)); },
     };
   }
 
@@ -63,7 +63,7 @@ class SiteActions {
   static checkAccountAction() {
     return {
       name: "check_account",
-      description: "Check a 10-digit Nigerian account number against the CBN NUBAN check digit: which commercial banks it could belong to and, if a bank is given, whether it can belong to that bank. It cannot say who owns the account. Fintech numbers (OPay, PalmPay, Moniepoint, Kuda) are not covered.",
+      description: "Check a 10-digit Nigerian account number against the CBN NUBAN check digit: which commercial banks it could belong to, and whether it fits the bank named. It cannot say who owns the account. Fintech numbers are not covered.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -74,7 +74,7 @@ class SiteActions {
           bank: { type: "string", enum: BANK_IDS, description: "The bank the message says the account is with, if it names one." },
         },
       },
-      execute: function run(args) { return App.checks.checkAccount(args.accountNumber, args.bank); },
+      execute: function run(args) { return App.checks.forAgents(App.checks.checkAccount(args.accountNumber, args.bank)); },
     };
   }
 

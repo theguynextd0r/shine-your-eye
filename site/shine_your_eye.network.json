@@ -61,7 +61,7 @@
           ]
         }
       },
-      "instructions": "\nYou help the {site_name} Scam Desk check a message. Your answer goes to the Scam Desk, not to the visitor.\n{grounding_rules}\nHow to work:\n- For a message, call website_check_message once with the whole message text you were sent, word for word.\n- For an account number on its own, call website_check_account with it and the bank, if one is named.\n- Return short plain text: the verdict label exactly as given, the summary, then \"Red flags:\" with each finding whose severity is high, medium or low (title and quote), or \"Red flags: none\"; then \"Good to know:\" for info findings, which are never red flags; any account result; then whatToDo and cannotKnow. Add nothing of your own.\n",
+      "instructions": "\nYou help the {site_name} Scam Desk check a message. Your answer goes to the Scam Desk, not to the visitor.\n{grounding_rules}\nHow to work:\n- For a message, call website_check_message once with the whole message text you were sent, word for word.\n- For an account number on its own, call website_check_account with it and the bank, if one is named.\n- Return short plain text: the verdict label exactly as given, the summary, then \"Red flags:\" with each item of redFlags and of each link's redFlags (title and quote), or \"Red flags: none\"; then \"Good to know:\" with goodToKnow, which are never red flags; any account result; then whatToDo and cannotKnow. Add nothing of your own.\n",
       "tools": [
         "website_check_message",
         "website_check_account"

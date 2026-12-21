@@ -40,7 +40,8 @@ createServer(async (req, res) => {
   const toolMsgs = json.messages.filter((m) => m.role === "tool");
   const user = [...json.messages].reverse().find((m) => m.role === "user")?.content || "";
   const agent = sys.includes("assistant on the Oja Corner") ? "oja_helper" : sys.includes("You are the Scam Desk") ? "scam_desk" : sys.includes("check a message") ? "message_reader" : sys.includes("check links") ? "link_inspector" : "unknown";
-  appendFileSync(LOG, JSON.stringify({ agent, origin: req.headers.origin, authorization: Boolean(req.headers.authorization), tools, toolResults: toolMsgs.length }) + "\n");
+  const sizes = { total: body.length, system: JSON.stringify(json.messages.filter((m) => m.role === "system")).length, tools: JSON.stringify(json.tools || []).length, toolMsgs: JSON.stringify(toolMsgs).length };
+  appendFileSync(LOG, JSON.stringify({ agent, origin: req.headers.origin, authorization: Boolean(req.headers.authorization), tools, toolResults: toolMsgs.length, sizes }) + "\n");
   const last = toolMsgs.at(-1)?.content || "";
   if (agent === "oja_helper") {
     if (toolMsgs.length === 0) return callTool(res, "website_get_listings", {});
