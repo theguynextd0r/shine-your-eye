@@ -65,16 +65,20 @@ export default {
     body.model = model;
     const cap = Number(env.MAX_TOKENS || 2048);
     body.max_tokens = Math.min(Number(body.max_tokens) || cap, cap);
+    if (!env.UPSTREAM_API_KEY) {
+      return text("The free chat is not set up yet: the UPSTREAM_API_KEY secret is missing.", 503, cors);
+    }
     const base = env.UPSTREAM_BASE || `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/ai/v1`;
     let upstream;
     try {
       upstream = await fetch(`${base}/chat/completions`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.UPSTREAM_API_KEY}` },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${String(env.UPSTREAM_API_KEY || "").trim()}` },
         body: JSON.stringify(body),
       });
     } catch (error) {
-      return text("The free AI service could not be reached. Try again in a moment.", 502, cors);
+      console.log(`upstream fetch failed: ${error && error.message}`);
+      return text(`The free AI service could not be reached. Try again in a moment. (${error && error.name})`, 502, cors);
     }
     if (!upstream.ok) {
       const detail = await upstream.text();
