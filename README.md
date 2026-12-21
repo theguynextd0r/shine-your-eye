@@ -132,6 +132,7 @@ Shine Your Eye's bridge shares three read-only actions with every site (`callerO
 - **The test sets are small**, and two of them shaped the rules (see Results).
 - **Oja Corner is a fictional demo**: two made-up items and two made-up job posts, no payments or applications.
 - **Runtime limits (nsdeploy, unchanged):** `write` actions run without a dialog. The only write here replaces the page's own result panel. The consent card shows the first 140 characters of a request. The LLM provider must allow browser calls (CORS). The network file, instructions included, is public.
+- **Older phones:** the **Check it** button works on any browser from the last few years (no newer regex features). The agent chat comes from the challenge's runtime (`runtime/`, unchanged) and needs Safari 16.4+ on iPhone or a recent Chrome, Edge or Firefox.
 - **The free chat** (`proxy/`) runs on Cloudflare Workers AI's free daily allowance, roughly 15–25 questions a day. When it runs out, the chat says so until the next day; the **Check it** button always works.
 - **The agents carry short instructions on purpose** (no CRUSE widgets), so each question uses fewer tokens. The build warns that CRUSE is off; that is intended.
 - **Not legal or financial advice. Not affiliated** with any bank, telco or agency. Bank names appear only to spot impersonation.

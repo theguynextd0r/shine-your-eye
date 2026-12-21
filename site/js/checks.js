@@ -465,7 +465,7 @@ export class ScamChecks {
   static PHONE = /(?:\+?234[\s-]?|\b0)[789][01]\d[\s-]?\d{3}[\s-]?\d{4}\b/g;
 
   /** Ten-digit account numbers. */
-  static ACCOUNT = /(?<![\d+])\d{10}(?!\d)/g;
+  static ACCOUNT = /(?:^|[^\d+])(\d{10})(?!\d)/g;
 
   /**
    * Check a whole message: text rules, every link in it, and every account number.
@@ -879,7 +879,7 @@ export class ScamChecks {
 
   /** Account numbers in the message, each checked against the bank the message names. */
   static accountsIn(body, banks) {
-    const numbers = Array.from(new Set(body.match(ScamChecks.ACCOUNT) || [])).slice(0, 3);
+    const numbers = Array.from(new Set(Array.from(body.matchAll(ScamChecks.ACCOUNT), function digits(m) { return m[1]; }))).slice(0, 3);
     const claimed = banks.find(function commercial(b) { return b.nuban; }) || banks[0] || null;
     return numbers.map(function check(number) {
       return ScamChecks.checkAccount(number, claimed ? claimed.id : undefined);
@@ -896,10 +896,11 @@ export class ScamChecks {
       match = withScheme.exec(body);
     }
     const tlds = ScamChecks.BARE_TLDS.join("|");
-    const bare = new RegExp(`(?<![@\\w./-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+(?:${tlds})(?:\\.ng)?\\b(?:\\/[^\\s<>"']*)?`, "gi");
+    // No look-behind here: Safari before iOS 16.4 cannot parse it, and the whole page would stop.
+    const bare = new RegExp(`(^|[^@\\w./-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+(?:${tlds})(?:\\.ng)?\\b(?:\\/[^\\s<>"']*)?)`, "gi");
     let other = bare.exec(body);
     while (other) {
-      const text = other[0].replace(/[.,;:!?)\]]+$/, "");
+      const text = other[2].replace(/[.,;:!?)\]]+$/, "");
       const covered = found.some(function inside(f) { return f.toLowerCase().includes(text.toLowerCase()); });
       if (!covered && !/^\d+(\.\d+)+$/.test(text)) {
         found.push(text);
