@@ -1,16 +1,19 @@
+# Free-chat router. Deploy from Git with Path = /proxy (see proxy/README.md).
 name = "shine-your-eye-llm"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-# Your two Pages sites, exactly (scheme + host, no trailing slash).
+# The two sites, exactly (scheme + host, no trailing slash).
 ALLOWED_ORIGINS = "https://shine-your-eye.theguynextdoor0210.workers.dev,https://oja-corner-demo.theguynextdoor0210.workers.dev"
-# Only the model the networks name.
-ALLOWED_MODELS = "alibaba/qwen3.8-flash"
-UPSTREAM_BASE = "https://api.otari.ai/api/v1"
-MAX_TOKENS = "1024"
+# Cloudflare account that pays (free daily allowance). Not a secret.
+CF_ACCOUNT_ID = "3c9788e77e74b2f8ae056ec3d2601131"
+# The one model the free router runs. For about twice as many questions a day, use
+# "@cf/openai/gpt-oss-20b" (smaller, a little less careful).
+UPSTREAM_MODEL = "@cf/openai/gpt-oss-120b"
+MAX_TOKENS = "2048"
 MAX_BODY_BYTES = "200000"
-PER_IP_PER_MINUTE = "20"
+PER_IP_PER_MINUTE = "30"
 
-# The key is a secret, never in this file:
-#   npx wrangler secret put OTARI_API_KEY
+# The upstream key is a secret, never in this file. In the Cloudflare dashboard:
+# Worker > Settings > Variables and Secrets > Add > Secret, name UPSTREAM_API_KEY.

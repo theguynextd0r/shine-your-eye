@@ -28,7 +28,7 @@ It is also an **open agentic website**. A small team of agents explains the resu
 | MVP interoperability check (spec §6) | Where it is shown |
 | --- | --- |
 | Publish a two-agent HOCON network and a manifest from an ordinary HTTPS host | `site/shine_your_eye.hocon` (3 agents: `scam_desk`, `message_reader`, `link_inspector`) → `site/shine_your_eye.network.json`; `site/agent-manifest.json`; static hosting on Cloudflare Pages with CORS on the public files (`site/_headers`) |
-| Run it in a browser with the site's default router; BYOK too | Default router: hosted Otari, or the publisher-funded Worker in `proxy/` (no key needed). BYOK via ⚙ AI model settings (Otari, OpenRouter, OpenAI…) |
+| Run it in a browser with the site's default router; BYOK too | Default router: the publisher-funded Worker in `proxy/`, running Cloudflare Workers AI's free daily allowance (no key needed). BYOK via ⚙ AI model settings (Otari, OpenRouter, Google, Groq…) |
 | Call an internal agent and a grounded capability (MCP or a registered local site action) | `scam_desk` delegates to `message_reader` and `link_inspector`. Each calls registered site actions (`check_message`, `check_link`, `check_account`). `show_check_on_page` writes the evidence panel on the page. |
 | Load an exact named network from a second origin after approval, and run it locally | Oja Corner (`caller-demo/`, another origin) lists `…/shine_your_eye` as a partner tool. After **Allow** on the consent card, the runtime fetches the manifest, network and bridge and runs Shine Your Eye's agents in the visitor's browser. `tools/e2e/run_e2e.sh` checks this. |
 | A user key never reaches the second site, which cannot change the caller's router | The partner's model calls go to the caller's router. In the e2e run, the partner server's request log shows no `Authorization` header and no cookies on any request. |
@@ -101,7 +101,7 @@ npm run e2e              # the same flow, keyless, in headless Chrome (needs Pyt
 
 1. **Shine Your Eye:** create a Cloudflare Pages project from this repo with build output directory `site` and no build command. `site/_headers` sends CORS on the public agent files.
 2. **Oja Corner:** create a second Pages project with output directory `caller-demo`. Before you deploy it, run `node caller-demo/set-partner.mjs https://<your-shine-site>/shine_your_eye`.
-3. **Free chat for visitors (optional, recommended for judging):** deploy `proxy/` (see `proxy/README.md`), then set `llm_router` in both manifests and rebuild.
+3. **Free chat for visitors and judges:** deploy `proxy/` (see `proxy/README.md`), then set `llm_router` in both manifests and rebuild.
 
 ## Call it from your site
 
@@ -127,7 +127,8 @@ Shine Your Eye's bridge shares three read-only actions with every site (`callerO
 - **The test sets are small**, and two of them shaped the rules (see Results).
 - **Oja Corner is a fictional demo**: two made-up items and two made-up job posts, no payments or applications.
 - **Runtime limits (nsdeploy, unchanged):** `write` actions run without a dialog. The only write here replaces the page's own result panel. The consent card shows the first 140 characters of a request. The LLM provider must allow browser calls (CORS). The network file, instructions included, is public.
-- **The free router** (`proxy/`) has soft per-IP limits. The hard cap is the spending limit on its Otari key.
+- **The free chat** (`proxy/`) runs on Cloudflare Workers AI's free daily allowance, roughly 15–25 questions a day. When it runs out, the chat says so until the next day; the **Check it** button always works.
+- **The agents carry short instructions on purpose** (no CRUSE widgets), so each question uses fewer tokens. The build warns that CRUSE is off; that is intended.
 - **Not legal or financial advice. Not affiliated** with any bank, telco or agency. Bank names appear only to spot impersonation.
 
 ## Privacy and safety

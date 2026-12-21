@@ -1,20 +1,20 @@
-// Shine Your Eye: publisher-funded LLM router (spec section 4, "Default inference").
-// A Cloudflare Worker that lets visitors, and judges, chat without a key. It holds the
-// site's Otari key as a secret and forwards OpenAI-format chat requests to Otari.
+// Shine Your Eye: free-chat router (spec section 4, "Default inference", publisher-funded).
+// A Cloudflare Worker that lets visitors and judges chat with no key of their own.
+// It forwards OpenAI-format chat requests to one upstream with the site's own secret:
+// by default Cloudflare Workers AI's OpenAI-compatible endpoint, whose free plan includes
+// a daily allowance. Any OpenAI-compatible upstream (for example Otari) works the same way.
 //
-// It never forwards a key from the browser, accepts only the site's own origins and the
-// models the network names, caps output tokens and request size, and limits each IP.
-// The hard spending cap belongs on the Otari key itself (set it on otari.ai).
-//
-// Deploy: see proxy/README.md.
+// It never forwards a key from the browser, accepts only the site's own origins, runs only
+// the one upstream model it is set to, caps output tokens and request size, and limits
+// each IP. Deploy: see proxy/README.md.
 
-const FREE_ALLOWANCE_USED = "Today's free allowance on this site is used up. To keep going, add your own key in ⚙ AI model settings.";
+const ALLOWANCE_USED = "Today's free AI allowance on this site is used up. It resets every day. The Check it button on the page still works, or add your own key in ⚙ AI model settings.";
 
 export default {
   /**
    * :param request: The browser's request.
-   * :param env: Vars and secrets: ALLOWED_ORIGINS, ALLOWED_MODELS, UPSTREAM_BASE,
-   *   MAX_TOKENS, MAX_BODY_BYTES, PER_IP_PER_MINUTE, and the secret OTARI_API_KEY.
+   * :param env: Vars: ALLOWED_ORIGINS, CF_ACCOUNT_ID or UPSTREAM_BASE, UPSTREAM_MODEL,
+   *   MAX_TOKENS, MAX_BODY_BYTES, PER_IP_PER_MINUTE. Secret: UPSTREAM_API_KEY.
    */
   async fetch(request, env) {
     const origins = list(env.ALLOWED_ORIGINS);
@@ -28,11 +28,15 @@ export default {
       "Vary": "Origin",
     };
     const url = new URL(request.url);
+    const model = env.UPSTREAM_MODEL;
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors });
     }
     if (request.method === "GET" && url.pathname.endsWith("/models")) {
-      return json({ object: "list", data: list(env.ALLOWED_MODELS).map((id) => ({ id, object: "model" })) }, 200, cors);
+      return json({ object: "list", data: [{ id: model, object: "model" }] }, 200, cors);
+    }
+    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/v1")) {
+      return text(`Shine Your Eye free-chat router. Model: ${model}. Serves only: ${origins.join(", ")}.`, 200, cors);
     }
     if (request.method !== "POST" || !url.pathname.endsWith("/chat/completions")) {
       return text("Not found.", 404, cors);
@@ -44,12 +48,11 @@ export default {
       // A visitor's key belongs to their own router. Never forward it, never replace it.
       return text("Send no key to this router. To use your own key, pick your provider in ⚙ AI model settings.", 400, cors);
     }
-    if (!underLimit(request.headers.get("CF-Connecting-IP") || "unknown", Number(env.PER_IP_PER_MINUTE || 20))) {
-      return text(FREE_ALLOWANCE_USED, 429, cors);
+    if (!underLimit(request.headers.get("CF-Connecting-IP") || "unknown", Number(env.PER_IP_PER_MINUTE || 30))) {
+      return text("Too many requests from your connection this minute. Wait a moment and try again.", 429, cors);
     }
-    const maxBody = Number(env.MAX_BODY_BYTES || 200000);
     const raw = await request.text();
-    if (raw.length > maxBody) {
+    if (raw.length > Number(env.MAX_BODY_BYTES || 200000)) {
       return text("That request is too large for the free router.", 413, cors);
     }
     let body;
@@ -58,18 +61,29 @@ export default {
     } catch (error) {
       return text("The request is not valid JSON.", 400, cors);
     }
-    if (!list(env.ALLOWED_MODELS).includes(body.model)) {
-      return text(`The free router only runs ${list(env.ALLOWED_MODELS).join(", ")}.`, 400, cors);
-    }
-    const cap = Number(env.MAX_TOKENS || 1024);
+    // Whatever model the page asked for, the free router runs its one model.
+    body.model = model;
+    const cap = Number(env.MAX_TOKENS || 2048);
     body.max_tokens = Math.min(Number(body.max_tokens) || cap, cap);
-    const upstream = await fetch(`${env.UPSTREAM_BASE}/chat/completions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.OTARI_API_KEY}` },
-      body: JSON.stringify(body),
-    });
-    if (upstream.status === 402 || upstream.status === 429) {
-      return text(FREE_ALLOWANCE_USED, 429, cors);
+    const base = env.UPSTREAM_BASE || `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/ai/v1`;
+    let upstream;
+    try {
+      upstream = await fetch(`${base}/chat/completions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.UPSTREAM_API_KEY}` },
+        body: JSON.stringify(body),
+      });
+    } catch (error) {
+      return text("The free AI service could not be reached. Try again in a moment.", 502, cors);
+    }
+    if (!upstream.ok) {
+      const detail = await upstream.text();
+      console.log(`upstream ${upstream.status}: ${detail.slice(0, 500)}`);
+      if (upstream.status === 402 || upstream.status === 429 || /neuron|allocation|quota|insufficient/i.test(detail)) {
+        return text(ALLOWANCE_USED, 429, cors);
+      }
+      // Pass the upstream's own error through, so the chat shows what went wrong.
+      return new Response(detail, { status: upstream.status, headers: { ...cors, "Content-Type": upstream.headers.get("Content-Type") || "text/plain" } });
     }
     return new Response(upstream.body, {
       status: upstream.status,
@@ -87,7 +101,7 @@ function list(value) {
   return String(value || "").split(",").map((v) => v.trim()).filter(Boolean);
 }
 
-/** Per-IP requests per minute, per Worker instance. A soft limit; the key's cap is the hard one. */
+/** Per-IP requests per minute, per Worker instance. A soft limit. */
 const recent = new Map();
 function underLimit(ip, perMinute) {
   const now = Date.now();

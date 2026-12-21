@@ -1,47 +1,58 @@
-# Free router for visitors (publisher-funded inference)
+# Free chat for visitors and judges (publisher-funded inference)
 
 The spec lets a site publish a default router that works without a visitor key
 (section 4, "Default inference"). This Cloudflare Worker is that router for Shine Your Eye
-and the Oja Corner demo, so judges and visitors can chat with no key. Anyone who prefers
-their own key can still add it in ⚙ AI model settings; it then goes to Otari directly and
-never to this Worker.
+and the Oja Corner demo. It runs on **Cloudflare Workers AI's free daily allowance**
+(10,000 Neurons a day, no card), so nobody pays: not the visitor, not the site owner.
+Visitors who prefer their own key can still add it in ⚙ AI model settings; it then goes to
+their provider directly and never to this Worker.
 
-## Deploy (about 10 minutes)
+## Deploy (about 15 minutes)
 
-1. On [otari.ai](https://otari.ai), create an API key for this Worker. **Set a spending
-   limit on the key** (for example $5). That limit is the hard cap; the Worker's own
-   limits are soft.
-2. Edit `wrangler.toml`: put your two Pages origins in `ALLOWED_ORIGINS`.
-3. Deploy:
-   ```shell
-   cd proxy
-   npx wrangler login
-   npx wrangler secret put OTARI_API_KEY     # paste the key when asked
-   npx wrangler deploy
-   ```
-   Wrangler prints the Worker URL, such as `https://shine-your-eye-llm.<you>.workers.dev`.
-4. In `site/agent-manifest.json` **and** `caller-demo/agent-manifest.json`, set:
+1. **Create a token.** Cloudflare dashboard → profile icon (top right) → **Profile** →
+   **API Tokens** → **Create Token** → template **Workers AI** → **Use template** →
+   **Continue to summary** → **Create Token**. Copy it. It is shown once.
+2. **Create the Worker from Git.** **Compute → Workers & Pages → Create application →
+   From Git repository** → `shine-your-eye`:
+   - Project name: `shine-your-eye-llm`
+   - Build command: empty. Deploy command: `npx wrangler deploy`
+   - Advanced settings → Path: `/proxy`
+   - **Deploy**.
+3. **Add the token as a secret.** Open the new Worker → **Settings → Variables and
+   Secrets → Add** → Type **Secret**, Name `UPSTREAM_API_KEY`, Value: the token → **Deploy**.
+4. Open `https://shine-your-eye-llm.<your-subdomain>.workers.dev/` in a browser. It should
+   say "Shine Your Eye free-chat router".
+5. Then `site/agent-manifest.json` and `caller-demo/agent-manifest.json` get:
    ```json
    "llm_router": {
-     "base_url": "https://shine-your-eye-llm.<you>.workers.dev/v1",
+     "base_url": "https://shine-your-eye-llm.<your-subdomain>.workers.dev/v1",
      "publisher_funded": true,
      "mock": false,
      "byok_router": "https://api.otari.ai/api/v1"
    }
    ```
-   Then rebuild both networks (the README's "Build" commands) and redeploy the sites.
-5. Check: open the site in a private window. ⚙ AI model settings should say the site
-   pays, and the chat should answer with no key.
+   and both networks are rebuilt (`npm run build`) and pushed.
 
-## What it refuses
+## Limits
+
+- **Daily allowance.** 10,000 Neurons a day. With `@cf/openai/gpt-oss-120b`, a question
+  through three agents uses very roughly 400–600 Neurons, so about 15–25 questions a day.
+  `@cf/openai/gpt-oss-20b` costs a bit over half as much per token. When the day's
+  allowance is used up, the chat says so and the **Check it** button keeps working.
+- **What it refuses:**
 
 | Request | Answer |
 | --- | --- |
 | From any origin not in `ALLOWED_ORIGINS` | 403 |
 | With an `Authorization` header (a visitor's key) | 400, and the key is not forwarded |
-| A model not in `ALLOWED_MODELS` | 400 |
 | Bigger than `MAX_BODY_BYTES` | 413 |
-| More than `PER_IP_PER_MINUTE` from one IP | 429 with a plain message the chat shows |
-| Otari says the key is out of budget (402/429) | 429 with the same message |
+| More than `PER_IP_PER_MINUTE` from one IP | 429 |
+| Daily allowance used up | 429 with a plain message the chat shows |
 
-It sets `max_tokens` to at most `MAX_TOKENS`, because the runtime sends none.
+It runs only `UPSTREAM_MODEL`, whatever model the page asks for, and caps `max_tokens`.
+
+## Using Otari or another provider instead
+
+Set `UPSTREAM_BASE` (for example `https://api.otari.ai/api/v1`) and `UPSTREAM_MODEL`
+(for example `alibaba/qwen3.8-flash`) in `wrangler.toml`, put that provider's key in the
+`UPSTREAM_API_KEY` secret, and redeploy. Set a spending limit on that key.
