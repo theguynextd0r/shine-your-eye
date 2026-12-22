@@ -65,6 +65,6 @@ Add either or both as **secrets** on the `shine-your-eye-llm` Worker (Settings �
 | Secret | Where to get it | Model used (override with a variable) |
 | --- | --- | --- |
 | `GROQ_API_KEY` | console.groq.com → API Keys | `openai/gpt-oss-120b` (`GROQ_MODEL`) |
-| `GEMINI_API_KEY` | aistudio.google.com → Get API key | `gemini-3.8-flash` (`GEMINI_MODEL`) |
+| `GEMINI_API_KEY` | aistudio.google.com → Get API key | only used when the variable `GEMINI_MODEL` is also set (off by default: slow in testing) |
 
 The router tries Cloudflare first, then Groq, then Gemini. To test one backup on its own from the site's own page, send the header `X-Free-Chat-Provider: groq` (or `gemini`).

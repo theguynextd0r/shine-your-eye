@@ -45,7 +45,7 @@ test("backups: Groq, then Gemini, when Cloudflare's allowance is used up", async
     return new Response(statusFor[name] === 200 ? "data: [DONE]\n\n" : "rate limited", { status: statusFor[name] });
   };
   const AI = { run: async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); } };
-  const benv = { ...env, AI, UPSTREAM_BASE: undefined, GROQ_API_KEY: " gk ", GEMINI_API_KEY: "gm" };
+  const benv = { ...env, AI, UPSTREAM_BASE: undefined, GROQ_API_KEY: " gk ", GEMINI_API_KEY: "gm", GEMINI_MODEL: "gemini-test" };
   const res = await worker.fetch(mk({ ip: "9.9.9.1" }), benv);
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("X-Free-Chat-Provider"), "gemini");

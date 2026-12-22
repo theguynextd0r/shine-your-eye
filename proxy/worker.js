@@ -143,15 +143,17 @@ async function runWithBinding(env, body, cors) {
 
 /**
  * Free backup providers, in order, from the Worker's secrets. Each is OpenAI-compatible.
- * GROQ_API_KEY: Groq's free plan. GEMINI_API_KEY: Google AI Studio's free tier.
+ * GROQ_API_KEY: Groq's free plan. GEMINI_API_KEY with GEMINI_MODEL: Google AI Studio.
  */
 function backups(env) {
   const list = [];
   if (env.GROQ_API_KEY) {
     list.push({ name: "groq", base: "https://api.groq.com/openai/v1", key: env.GROQ_API_KEY, model: env.GROQ_MODEL || "openai/gpt-oss-120b" });
   }
-  if (env.GEMINI_API_KEY) {
-    list.push({ name: "gemini", base: "https://generativelanguage.googleapis.com/v1beta/openai", key: env.GEMINI_API_KEY, model: env.GEMINI_MODEL || "gemini-3.8-flash" });
+  // Google AI Studio works the same way, but in testing (22 Dec 2026) its free tier took
+  // minutes to answer tool calls, so it is used only when GEMINI_MODEL is set on purpose.
+  if (env.GEMINI_API_KEY && env.GEMINI_MODEL) {
+    list.push({ name: "gemini", base: "https://generativelanguage.googleapis.com/v1beta/openai", key: env.GEMINI_API_KEY, model: env.GEMINI_MODEL });
   }
   return list;
 }
@@ -171,7 +173,9 @@ async function runBackups(env, body, cors, only) {
   for (const backup of chosen) {
     const key = String(backup.key).trim();
     try {
+      // Never let a slow backup leave the chat hanging: give up after 40 seconds.
       const upstream = await fetch(`${backup.base}/chat/completions`, {
+        signal: AbortSignal.timeout(Number(env.BACKUP_TIMEOUT_MS || 40000)),
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
         body: JSON.stringify({ ...body, messages, model: backup.model }),
