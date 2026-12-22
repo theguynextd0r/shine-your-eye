@@ -1,5 +1,6 @@
 // Run: node proxy/worker.test.mjs
 import assert from "node:assert/strict";
+import { test } from "node:test";
 import worker from "./worker.js";
 
 const SITE = "https://shine-your-eye.theguynextdoor0210.workers.dev";
@@ -34,3 +35,28 @@ assert.equal(ran.model, "@cf/openai/gpt-oss-120b");
 assert.deepEqual(ran.input.messages.map((m) => m.content), ["hi", "", "{}"]);
 assert.equal(ran.input.messages[1].tool_calls.length, 1);
 console.log("proxy tests: all passed");
+
+test("backups: Groq, then Gemini, when Cloudflare's allowance is used up", async function backupsInOrder() {
+  const calls = [];
+  const statusFor = { groq: 429, gemini: 200 };
+  globalThis.fetch = async (url, init) => {
+    const name = String(url).includes("groq") ? "groq" : "gemini";
+    calls.push({ name, auth: init.headers.Authorization, model: JSON.parse(init.body).model });
+    return new Response(statusFor[name] === 200 ? "data: [DONE]\n\n" : "rate limited", { status: statusFor[name] });
+  };
+  const AI = { run: async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); } };
+  const benv = { ...env, AI, UPSTREAM_BASE: undefined, GROQ_API_KEY: " gk ", GEMINI_API_KEY: "gm" };
+  const res = await worker.fetch(mk({ ip: "9.9.9.1" }), benv);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("X-Free-Chat-Provider"), "gemini");
+  assert.deepEqual(calls.map((c) => c.name), ["groq", "gemini"]);
+  assert.equal(calls[0].auth, "Bearer gk");
+  assert.equal(calls[0].model, "openai/gpt-oss-120b");
+  statusFor.gemini = 500;
+  calls.length = 0;
+  const none = await worker.fetch(mk({ ip: "9.9.9.2" }), benv);
+  assert.equal(none.status, 429);
+  assert.match(await none.text(), /allowance/);
+  const noBackups = await worker.fetch(mk({ ip: "9.9.9.3" }), { ...env, AI, UPSTREAM_BASE: undefined });
+  assert.equal(noBackups.status, 429);
+});

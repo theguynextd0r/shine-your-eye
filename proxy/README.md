@@ -56,3 +56,15 @@ It runs only `UPSTREAM_MODEL`, whatever model the page asks for, and caps `max_t
 Set `UPSTREAM_BASE` (for example `https://api.otari.ai/api/v1`) and `UPSTREAM_MODEL`
 (for example `alibaba/qwen3.8-flash`) in `wrangler.toml`, put that provider's key in the
 `UPSTREAM_API_KEY` secret, and redeploy. Set a spending limit on that key.
+
+
+## Backups when the day's allowance is used up (optional, free)
+
+Add either or both as **secrets** on the `shine-your-eye-llm` Worker (Settings → Variables and Secrets → Add → type **Secret**). Never put them in a file or a chat.
+
+| Secret | Where to get it | Model used (override with a variable) |
+| --- | --- | --- |
+| `GROQ_API_KEY` | console.groq.com → API Keys | `openai/gpt-oss-120b` (`GROQ_MODEL`) |
+| `GEMINI_API_KEY` | aistudio.google.com → Get API key | `gemini-3.8-flash` (`GEMINI_MODEL`) |
+
+The router tries Cloudflare first, then Groq, then Gemini. To test one backup on its own from the site's own page, send the header `X-Free-Chat-Provider: groq` (or `gemini`).

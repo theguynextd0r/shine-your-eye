@@ -23,7 +23,7 @@ export default {
     const cors = {
       "Access-Control-Allow-Origin": allowedOrigin ? origin : origins[0] || "null",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Allow-Headers": "Content-Type, X-Free-Chat-Provider",
       "Access-Control-Max-Age": "86400",
       "Vary": "Origin",
     };
@@ -65,8 +65,18 @@ export default {
     body.model = model;
     const cap = Number(env.MAX_TOKENS || 2048);
     body.max_tokens = Math.min(Number(body.max_tokens) || cap, cap);
+    const forced = (request.headers.get("X-Free-Chat-Provider") || "").toLowerCase();
+    if (forced && forced !== "cloudflare") {
+      // A test of one backup on its own, from the site's own pages only.
+      return runBackups(env, body, cors, forced);
+    }
     if (env.AI && !env.UPSTREAM_BASE) {
-      return runWithBinding(env, body, cors);
+      const first = await runWithBinding(env, body, cors);
+      if (first.ok || !backups(env).length) {
+        return first;
+      }
+      // Today's Cloudflare allowance is used up, or Cloudflare failed: try the backups.
+      return runBackups(env, body, cors, "");
     }
     if (!env.UPSTREAM_API_KEY) {
       return text("The free chat is not set up yet: the UPSTREAM_API_KEY secret is missing.", 503, cors);
@@ -129,6 +139,56 @@ async function runWithBinding(env, body, cors) {
     return new Response(result, { status: 200, headers: { ...cors, "Content-Type": "text/event-stream", "Cache-Control": "no-store" } });
   }
   return json(result, 200, cors);
+}
+
+/**
+ * Free backup providers, in order, from the Worker's secrets. Each is OpenAI-compatible.
+ * GROQ_API_KEY: Groq's free plan. GEMINI_API_KEY: Google AI Studio's free tier.
+ */
+function backups(env) {
+  const list = [];
+  if (env.GROQ_API_KEY) {
+    list.push({ name: "groq", base: "https://api.groq.com/openai/v1", key: env.GROQ_API_KEY, model: env.GROQ_MODEL || "openai/gpt-oss-120b" });
+  }
+  if (env.GEMINI_API_KEY) {
+    list.push({ name: "gemini", base: "https://generativelanguage.googleapis.com/v1beta/openai", key: env.GEMINI_API_KEY, model: env.GEMINI_MODEL || "gemini-3.8-flash" });
+  }
+  return list;
+}
+
+/**
+ * Try each backup in turn; answer with the first that works.
+ *
+ * :param only: A backup's name to try on its own, or "" for all in order.
+ */
+async function runBackups(env, body, cors, only) {
+  const chosen = backups(env).filter((b) => !only || b.name === only);
+  if (!chosen.length) {
+    return text(only ? `No backup called "${only}" is set up.` : ALLOWANCE_USED, only ? 400 : 429, cors);
+  }
+  const messages = (body.messages || []).map(normalizeMessage);
+  let last = "";
+  for (const backup of chosen) {
+    const key = String(backup.key).trim();
+    try {
+      const upstream = await fetch(`${backup.base}/chat/completions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+        body: JSON.stringify({ ...body, messages, model: backup.model }),
+      });
+      if (upstream.ok) {
+        return new Response(upstream.body, {
+          status: 200,
+          headers: { ...cors, "Content-Type": upstream.headers.get("Content-Type") || "text/event-stream", "Cache-Control": "no-store", "X-Free-Chat-Provider": backup.name },
+        });
+      }
+      last = `${backup.name} ${upstream.status}: ${(await upstream.text()).split(key).join("[key]").slice(0, 300)}`;
+    } catch (error) {
+      last = `${backup.name}: ${String(error && error.message).split(key).join("[key]").slice(0, 200)}`;
+    }
+    console.log(`backup failed: ${last}`);
+  }
+  return only ? text(`Backup failed: ${last}`, 502, cors) : text(ALLOWANCE_USED, 429, cors);
 }
 
 /** One chat message with its content as a plain string. */
