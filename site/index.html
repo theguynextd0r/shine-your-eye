@@ -90,7 +90,15 @@
       </div>
       <div>
         <h2>Tested, with the misses shown</h2>
-        <p>Results, the test sets and the script that produces them are in the <a href="https://github.com/theguynextd0r/shine-your-eye#results">project README</a>, including the first blind run on an independent benchmark and what it missed.</p>
+        <table class="results">
+          <thead><tr><th>Test</th><th>Scams caught</th><th>False alarms</th></tr></thead>
+          <tbody>
+            <tr><td>Independent benchmark, first blind run (180 messages)</td><td>29 of 49 (59%)</td><td>1 of 131</td></tr>
+            <tr><td>Real texts from my own phone, first blind run (29)</td><td>11 of 13</td><td>1 of 16 ("be careful")</td></tr>
+            <tr><td>Both sets after fixing what was missed (tuned, so optimistic)</td><td>47 of 49 · 13 of 13</td><td>0 of 131 · 1 of 16</td></tr>
+          </tbody>
+        </table>
+        <p>The test sets, the frozen first versions and the script that produces these numbers are in the <a href="https://github.com/theguynextd0r/shine-your-eye#results">project README</a>, with every miss listed.</p>
         <p class="note">Bank and agency names appear only to spot impersonation. Shine Your Eye is not affiliated with any bank, telco or government agency. It is not legal or financial advice.</p>
       </div>
     </section>
