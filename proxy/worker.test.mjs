@@ -60,3 +60,22 @@ test("backups: Groq, then Gemini, when Cloudflare's allowance is used up", async
   const noBackups = await worker.fetch(mk({ ip: "9.9.9.3" }), { ...env, AI, UPSTREAM_BASE: undefined });
   assert.equal(noBackups.status, 429);
 });
+
+test("backups: waits and retries when Groq says to try again in a few seconds", async function retryAfter() {
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    return calls === 1
+      ? new Response("Rate limit reached ... on tokens per minute (TPM): Limit 8000. Please try again in 0.2s.", { status: 429 })
+      : new Response("data: [DONE]\n\n", { status: 200 });
+  };
+  const AI = { run: async () => { throw new Error("4006: daily free allocation of 10,000 neurons used"); } };
+  const res = await worker.fetch(mk({ ip: "9.9.9.9" }), { ...env, AI, UPSTREAM_BASE: undefined, GROQ_API_KEY: "gk" });
+  assert.equal(res.status, 200);
+  assert.equal(calls, 2);
+  calls = 0;
+  globalThis.fetch = async () => { calls += 1; return new Response("Please try again in 45s.", { status: 429 }); };
+  const tooLong = await worker.fetch(mk({ ip: "9.9.9.10" }), { ...env, AI, UPSTREAM_BASE: undefined, GROQ_API_KEY: "gk" });
+  assert.equal(tooLong.status, 429);
+  assert.equal(calls, 1, "does not wait 45 s");
+});

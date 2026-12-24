@@ -172,6 +172,7 @@ async function runBackups(env, body, cors, only) {
   let last = "";
   for (const backup of chosen) {
     const key = String(backup.key).trim();
+    for (let attempt = 0; attempt < 3; attempt++) {
     try {
       // Never let a slow backup leave the chat hanging: give up after 40 seconds.
       const upstream = await fetch(`${backup.base}/chat/completions`, {
@@ -186,13 +187,35 @@ async function runBackups(env, body, cors, only) {
           headers: { ...cors, "Content-Type": upstream.headers.get("Content-Type") || "text/event-stream", "Cache-Control": "no-store", "X-Free-Chat-Provider": backup.name },
         });
       }
-      last = `${backup.name} ${upstream.status}: ${(await upstream.text()).split(key).join("[key]").slice(0, 300)}`;
+      const detail = await upstream.text();
+      last = `${backup.name} ${upstream.status}: ${detail.split(key).join("[key]").slice(0, 300)}`;
+      // A per-minute limit says how long to wait: wait (up to 20 s) and try again.
+      const wait = upstream.status === 429 ? retryAfterSeconds(upstream, detail) : null;
+      if (wait !== null && wait <= 20 && attempt < 2) {
+        await new Promise((done) => setTimeout(done, Math.ceil((wait + 0.5) * 1000)));
+        continue;
+      }
     } catch (error) {
       last = `${backup.name}: ${String(error && error.message).split(key).join("[key]").slice(0, 200)}`;
+    }
+    break;
     }
     console.log(`backup failed: ${last}`);
   }
   return only ? text(`Backup failed: ${last}`, 502, cors) : text(ALLOWANCE_USED, 429, cors);
+}
+
+/**
+ * Seconds a provider asks us to wait before retrying, from Retry-After or the error text
+ * ("Please try again in 7.25s" or "in 1m2.5s"), or null.
+ */
+function retryAfterSeconds(response, detail) {
+  const header = Number(response.headers.get("Retry-After"));
+  if (Number.isFinite(header) && header >= 0) {
+    return header;
+  }
+  const match = /try again in (?:(\d+)m)?([\d.]+)s/i.exec(detail || "");
+  return match ? Number(match[1] || 0) * 60 + Number(match[2]) : null;
 }
 
 /** One chat message with its content as a plain string. */
