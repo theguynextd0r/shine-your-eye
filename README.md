@@ -31,7 +31,7 @@ The chat is free with no key on a daily allowance (Cloudflare Workers AI, then G
 
 | Criterion | Evidence |
 | --- | --- |
-| **Technological implementation** | Conforms to the [Open Agentic Web MVP spec](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) (table below), on the challenge runtime at its 23 Dec 2026 security fixes. Three agents, five registered site actions (one `irreversible`, guarded), a read-only action bridge for other sites, a publisher-funded default router with BYOK. **33 automated tests** (`npm test`), a keyless two-origin browser test (`npm run e2e`), and a spec validator (`npm run validate`: 33 checks pass on both sites, and its tests break a copy six ways and catch each). |
+| **Technological implementation** | Conforms to the [Open Agentic Web MVP spec](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) (table below), on the challenge runtime at its 23 Dec 2026 security fixes. Three agents, six registered site actions across the two sites (one `irreversible`, guarded), a read-only action bridge for other sites, a publisher-funded default router with BYOK. **33 automated tests** (`npm test`), a keyless two-origin browser test (`npm run e2e`), and a spec validator (`npm run validate`: 33 checks pass on both sites, and its tests break a copy six ways and catch each). |
 | **Design** | One idea, three places: the **Check it** button, the agent chat, and other sites' Pay buttons, all running the same code (`site/js/checks.js`). No key or login; works on phones; English or Pidgin. Every red flag quotes its evidence, links come back defanged, and it never says "safe". Empty input, AI allowance used up and an unloadable check each get a plain message. |
 | **Potential impact** | Bank-impersonation texts are a live problem in Nigeria: the [CBN warned the public about fake messages in its name in April 2026](https://economypost.ng/business/banking-and-finance/cbn-warns-nigerians-over-fake-messages-cybersecurity-threats/2026/04/22/), and [bank communicators warned about cloned bank websites in October 2026](https://pmnewsnigeria.com/2026/10/28/acamb-warns-bank-customers-as-fraudsters-deploy-fake-alerts-cloned-websites/). Any marketplace, job board or POS page can add the check **before money moves**: as a partner network (three lines in its HOCON) or with the [Payment Guard](tools/payment-guard/) file. Tested on real texts from the author's phone, not only demo data. |
 | **Quality of the idea** | Scam checkers exist; this one is built to be called **at the moment of payment, by someone else's site**. The model can only propose a payment: code re-checks, refuses a likely scam, and only the visitor can override. The check code is pinned by SHA-256 and fails closed. It knows local signals general tools lack: the CBN NUBAN check digit, look-alike Nigerian bank domains, call-forwarding USSD codes, pay-to-apply jobs, and "pay small, collect big" amounts in English, Pidgin, Yoruba, Hausa and Igbo. |
@@ -125,7 +125,7 @@ Needs Node.js 22+. No install step: everything is plain files.
 ```shell
 git clone https://github.com/theguynextd0r/shine-your-eye
 cd shine-your-eye
-npm test          # 22 site tests + proxy test
+npm test          # 33 tests + proxy tests
 npm run eval      # accuracy on the test sets
 npm run serve     # http://127.0.0.1:8080
 ```
@@ -200,7 +200,7 @@ Shine Your Eye's bridge shares three read-only actions with every site (`callerO
 | `eval/` | Test sets, evidence script, frozen first versions of the rules, results, `qa/` check with scams from abroad |
 | `tools/agentify/` | Build, serve and partner-check scripts from cognizant-ai-labs/agentic-web (Apache 2.0) |
 | `tools/e2e/` | Keyless two-origin browser test |
-| `docs/` | Plan, video script, X thread, Devpost text, screenshots |
+| `docs/` | Plan, video script, Devpost text (`DEVPOST.md`), screenshots |
 
 ## Credits and licenses
 
