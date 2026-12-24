@@ -210,9 +210,9 @@ async function runBackups(env, body, cors, only) {
  * ("Please try again in 7.25s" or "in 1m2.5s"), or null.
  */
 function retryAfterSeconds(response, detail) {
-  const header = Number(response.headers.get("Retry-After"));
-  if (Number.isFinite(header) && header >= 0) {
-    return header;
+  const raw = response.headers.get("Retry-After");
+  if (raw !== null && raw.trim() !== "" && Number.isFinite(Number(raw)) && Number(raw) >= 0) {
+    return Number(raw);
   }
   const match = /try again in (?:(\d+)m)?([\d.]+)s/i.exec(detail || "");
   return match ? Number(match[1] || 0) * 60 + Number(match[2]) : null;
