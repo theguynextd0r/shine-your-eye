@@ -20,6 +20,7 @@ It is also an **open agentic website**. A small team of agents explains the resu
 | **Published files** | [agent-manifest.json](https://shine-your-eye.theguynextdoor0210.workers.dev/agent-manifest.json) · [shine_your_eye.network.json](https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye.network.json) · [links.json](https://shine-your-eye.theguynextdoor0210.workers.dev/links.json) · [runtime](site/runtime/) (the challenge's nsdeploy runtime, unchanged) |
 | **Second origin** | [Oja Corner](https://oja-corner-demo.theguynextdoor0210.workers.dev/) ([agent-manifest.json](https://oja-corner-demo.theguynextdoor0210.workers.dev/agent-manifest.json)) |
 | **Community tool** | [Payment Guard](tools/payment-guard/): a scam check before money moves, for any marketplace, in one file |
+| **Public list** | Proposed for the spec repo's [list of agentic websites](https://github.com/cognizant-ai-labs/agentic-web/pull/378) |
 | **Video (under 2 min)** | *(YouTube link)* |
 
 The chat is free with no key on a daily allowance (Cloudflare Workers AI, then Groq); if it is used up, the chat says so, and steps 1 and 2 still work because they need no AI.
