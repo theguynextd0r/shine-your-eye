@@ -77,7 +77,8 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "get_listings"
+      "get_listings",
+      "pay_or_apply"
     ]
   }
 }

@@ -24,10 +24,39 @@ async def ask(page, answer, question="Is it safe to pay the seller of the smartp
     bots = await page.query_selector_all("#ns-msgs .ns-msg.bot")
     return card, " ".join((await bots[-1].text_content()).split()), partner_requests() - before
 
+async def guard(page):
+    """Oja Corner's payment guard, with no AI: the page's own buttons and the assistant's confirmation path."""
+    await page.goto("http://localhost:8081/", wait_until="networkidle")
+    await page.wait_for_function("document.getElementById('guard-status').dataset.state === 'ready'", timeout=10000)
+    await page.click("#listings .listing:nth-child(1) .pay-button")
+    blocked = " ".join((await page.text_content("#guard-phone-128")).split())
+    assert blocked.startswith("Blocked by the payment guard: Shine Your Eye's check says LIKELY SCAM"), blocked
+    print("Pay seller on the phone listing:", blocked[:160])
+    await page.click("#listings .listing:nth-child(2) .pay-button")
+    started = " ".join((await page.text_content("#guard-blender-2l")).split())
+    assert started.startswith("Payment started (demo"), started
+    print("Pay seller on the blender:", started[:120])
+    await page.click("#jobs .listing:nth-child(1) .pay-button")
+    job = " ".join((await page.text_content("#guard-job-front-desk")).split())
+    assert job.startswith("Blocked by the application guard"), job
+    print("Apply for the front desk job:", job[:120])
+    # The assistant's path: the runtime asks site.js to review an irreversible call.
+    refused = await page.evaluate("""async () => {
+        const errors = []; const old = console.error; console.error = (...a) => { errors.push(a.join(' ')); old(...a); };
+        let result, thrown = null;
+        try { result = await window.__nsweb.engine.onActionConfirm([{ action: "pay_or_apply", description: "", origin: location.origin, effect: "irreversible", arguments: { listingId: "phone-128" } }]); }
+        catch (e) { thrown = String(e && e.message || e); }
+        console.error = old;
+        return { result, thrown, dialogs: document.querySelectorAll("dialog[open]").length, errors };
+    }""")
+    assert refused["dialogs"] == 0 and refused["result"] is not True, refused
+    print("Assistant asks to pay the phone seller: no dialog, refused:", (refused["thrown"] or str(refused["result"]))[:160])
+
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=os.environ.get("CHROME") or None)
         page = await browser.new_page()
+        await guard(await browser.new_page())
         card, reply, contacted = await ask(page, "Allow")
         print("Consent card:", card[:300])
         print("After Allow, partner requests:", contacted)

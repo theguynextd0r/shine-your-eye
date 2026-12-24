@@ -29,3 +29,16 @@ blockquote { margin: 0; padding: 10px 12px; background: #f4eefa; border-left: 4p
 body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
 body > dialog button { margin-right: 8px; }
 @media (max-width: 760px) { .listings, .assistant-panels { grid-template-columns: 1fr; } }
+
+.guard-intro { margin: 0 0 6px; }
+.guard-status { font-size: 0.9rem; margin: 0 0 16px; color: #555; }
+.guard-status[data-state="failed"] { color: #9b1c1c; font-weight: 600; }
+.pay-button { margin-top: 12px; padding: 8px 16px; border-radius: 8px; border: 0; background: #6b2fa3; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.pay-button:hover, .pay-button:focus-visible { background: #55237f; }
+.guard-result:empty { display: none; }
+.guard-result { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; }
+.guard-result[data-state="blocked"] { background: #fdecec; border: 1px solid #e3a3a3; }
+.guard-result[data-state="ok"] { background: #eaf6ee; border: 1px solid #a6d3b4; }
+.guard-head { margin: 0 0 6px; font-weight: 600; }
+.guard-result ul { margin: 0 0 8px; padding-left: 20px; }
+.override-button { padding: 4px 10px; border-radius: 6px; border: 1px solid #9b1c1c; background: #fff; color: #9b1c1c; font: inherit; font-size: 0.85rem; cursor: pointer; }

@@ -1,5 +1,5 @@
-// Registers Oja Corner's one action: read the listings and the page's facts.
-import { App } from "./js/listings.js";
+// Registers Oja Corner's actions: read the listings, and pay or apply through the payment guard.
+import { App, LISTINGS } from "./js/listings.js";
 
 class SiteActions {
   static registerActions(actions) {
@@ -9,6 +9,20 @@ class SiteActions {
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: function read() { return App.page.getState(); },
+    });
+    actions.register({
+      name: "pay_or_apply",
+      description: "Start paying a seller or applying for a job, for one listing. Call it only when the visitor asks to pay or apply, and call website_get_listings first in the same turn. The page's payment guard re-runs Shine Your Eye's scam check on that listing's message and refuses a likely scam: then tell the visitor the guard's reason and red flags, and never retry or look for another way to pay. Only the visitor can override a block, with the page's own button. Demo: nothing is paid or sent.",
+      effect: "irreversible",
+      inputSchema: {
+        type: "object",
+        properties: {
+          listingId: { type: "string", enum: LISTINGS.map(function id(l) { return l.id; }), description: "The listing's id from website_get_listings." },
+        },
+        required: ["listingId"],
+        additionalProperties: false,
+      },
+      execute: function pay(args) { return App.page.payOrApply(args.listingId); },
     });
   }
 }

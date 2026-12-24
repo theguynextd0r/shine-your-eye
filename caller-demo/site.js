@@ -1,7 +1,9 @@
 // Mounts the assistant inside the existing page. Load it with:
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
-// Oja Corner (demo) has no irreversible actions, so no dialog needs the page object.
+// Oja Corner (demo) has one irreversible action, pay_or_apply. Its dialog reads the page
+// object's own guard check, so a blocked payment never gets a dialog.
+import { App } from "./js/listings.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -21,7 +23,14 @@ export class AssistantMount {
    * what it does, so that "Cancel" never has two meanings. With no irreversible action,
    * leave this empty.
    */
-  static DIALOGS = {};
+  static DIALOGS = {
+    pay_or_apply: {
+      title: "Go ahead with this listing?",
+      sentence: "Shine Your Eye's check found no likely scam in this message. This is a demo: nothing will be paid or sent.",
+      confirm: "Start the demo payment or application",
+      decline: "Don't go ahead",
+    },
+  };
 
   /**
    * Boot the runtime and report the result in the status line.
@@ -204,8 +213,25 @@ export class AssistantMount {
    * :return: Details by label, {refusal: reason}, or {} when the action has none.
    */
   static reviewDetails(action, args) {
-    // No irreversible actions on this site.
-    return {};
+    if (action !== "pay_or_apply") {
+      return {};
+    }
+    const decision = App.page.checkPayment(args && args.listingId);
+    if (!decision.ok) {
+      // The guard refuses: no dialog opens, and the runtime reports the reason.
+      App.page.payOrApply(args && args.listingId);
+      return { refusal: decision.reason };
+    }
+    const details = {
+      "Listing": decision.title,
+      [decision.kind === "job" ? "Employer" : "Seller"]: decision.to,
+      [decision.kind === "job" ? "Salary" : "Amount"]: decision.amount,
+      "Shine Your Eye": decision.verdictLabel,
+    };
+    if (decision.warning) {
+      details["Warning"] = decision.warning;
+    }
+    return details;
   }
 
   /**
