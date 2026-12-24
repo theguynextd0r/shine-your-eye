@@ -1,6 +1,8 @@
 # Shine Your Eye
 
-**Shine your eye before you click, pay or reply.**
+![Shine Your Eye: a scam check other websites can call before money moves](docs/brand/thumbnail.png)
+
+**Shine your eye before you click, pay or reply.** · [Watch the 2-minute demo](https://youtu.be/Sv1nDwv5oBY) · [Try it](https://shine-your-eye.theguynextdoor0210.workers.dev/) · [See it block a payment](https://oja-corner-demo.theguynextdoor0210.workers.dev/)
 
 Shine Your Eye is a scam check for the messages Nigerians get every day: fake "BVN blocked" alerts, "I sent money to you by mistake", fake credit alerts, POS "reversals", 'put 20k, collect 60k' schemes, fake giveaways and fake job offers. You paste an SMS, a WhatsApp message, a job offer, a link or an account number. It shows the red flags, quotes the words that raised each one, and tells you what to do now, in English or Nigerian Pidgin.
 
@@ -25,9 +27,9 @@ It is also an **open agentic website**. A small team of agents explains the resu
 
 The chat is free with no key on a daily allowance (Cloudflare Workers AI, then Groq); if it is used up, the chat says so, and steps 1 and 2 still work because they need no AI.
 
-![The payment guard blocks a likely scam on Oja Corner](docs/screenshots/payment-guard-blocks.jpg)
-
-![The check on a fake credit alert](docs/screenshots/check-fake-alert.png)
+| The payment guard blocks a likely scam on another site | The check on a fake credit alert |
+| --- | --- |
+| ![The payment guard blocks a likely scam on Oja Corner](docs/screenshots/payment-guard-blocks.jpg) | ![The check on a fake credit alert](docs/screenshots/check-fake-credit-alert.jpg) |
 
 ## For the judges
 
