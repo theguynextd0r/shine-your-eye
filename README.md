@@ -176,6 +176,6 @@ Shine Your Eye's bridge shares three read-only actions with every site (`callerO
 ## Credits and licenses
 
 - Code: MIT (see `LICENSE`).
-- Browser runtime (`site/runtime/`, `caller-demo/runtime/`) and `tools/agentify/`: from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), Apache 2.0, unchanged.
+- Browser runtime (`site/runtime/`, `caller-demo/runtime/`) and `tools/agentify/`: from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) at commit `287d599` (23 Dec 2026, with its consent and link-policy security fixes), Apache 2.0, unchanged.
 - NaijaScamBench v0 by the Xvimo team, [CC BY 4.0](https://huggingface.co/datasets/Eterniti/NaijaScamBench), used unchanged in `eval/data/`.
 - The development-set messages are constructed from patterns described in the public sources listed in each row.
