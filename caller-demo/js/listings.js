@@ -2,6 +2,7 @@
 // with the seller's or employer's latest message. One page object, App.page, for the page's
 // buttons and the assistant. Paying or applying goes through the payment guard (guard.js).
 import { PaymentGuard } from "./guard.js";
+import { SHINE_CHECKS } from "./guard-pin.js";
 
 /** Demo listings: items for sale and job posts. Fictional sellers and employers; numbers are made up. */
 export const LISTINGS = [
@@ -49,7 +50,7 @@ export class OjaCornerPage {
 
   /** Draw the listing cards, each with its Pay or Apply button and a result area. */
   start() {
-    this.guard = new PaymentGuard();
+    this.guard = new PaymentGuard(SHINE_CHECKS);
     this.results = {};
     const items = this.doc.getElementById("listings");
     const jobs = this.doc.getElementById("jobs");

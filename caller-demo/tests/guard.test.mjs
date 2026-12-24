@@ -32,7 +32,7 @@ test("the listings in the page script match the ones tested here", function same
 });
 
 test("pinned code loads; each listing gets the right decision", async function decisions() {
-  const guard = await new PaymentGuard().load(serve(real), asModule);
+  const guard = await new PaymentGuard(SHINE_CHECKS).load(serve(real), asModule);
   assert.equal(guard.status, "ready", guard.reason);
   const phone = guard.decide(LISTINGS.phone);
   assert.equal(phone.ok, false);
@@ -54,7 +54,7 @@ test("fails closed: changed code, a failed fetch or a network error blocks every
     ["HTTP 404", serve("not found", 404)],
     ["network error", async () => { throw new TypeError("Failed to fetch"); }],
   ]) {
-    const guard = await new PaymentGuard().load(fetchImpl, asModule);
+    const guard = await new PaymentGuard(SHINE_CHECKS).load(fetchImpl, asModule);
     assert.equal(guard.status, "failed", name);
     for (const listing of Object.values(LISTINGS)) {
       const decision = guard.decide(listing);
@@ -62,6 +62,17 @@ test("fails closed: changed code, a failed fetch or a network error blocks every
       assert.match(decision.reason, /could not run Shine Your Eye's check/);
     }
   }
-  const loading = new PaymentGuard();
+  const loading = new PaymentGuard(SHINE_CHECKS);
   assert.equal(loading.decide(LISTINGS.blender).ok, false, "a guard still loading refuses too");
+});
+
+test("the kit's copy is the file Oja Corner runs, and it refuses to start without a pin", async function kit() {
+  const kitFile = readFileSync(new URL("../../tools/payment-guard/payment-guard.js", import.meta.url), "utf8");
+  assert.equal(kitFile, readFileSync(new URL("../js/guard.js", import.meta.url), "utf8"), "run: npm run build");
+  assert.throws(() => new PaymentGuard(), /needs a pin/);
+  assert.throws(() => new PaymentGuard({ url: SHINE_CHECKS.url, sha256: "abc" }), /needs a pin/);
+  const guard = await new PaymentGuard(SHINE_CHECKS).load(serve(real), asModule);
+  assert.equal(guard.check("Send the N5,000 clearance fee to release your parcel.", "transfer").ok, false);
+  assert.equal(guard.check("", "transfer").ok, false);
+  assert.equal(guard.check("Your order is ready for pickup at our shop.").ok, true);
 });

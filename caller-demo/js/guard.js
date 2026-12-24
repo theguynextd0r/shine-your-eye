@@ -1,12 +1,14 @@
-// Oja Corner's payment guard. Before a visitor pays a seller or applies for a job, code
-// re-runs Shine Your Eye's scam check on that listing's message and refuses a likely scam.
-// The assistant can only propose a payment; this guard and the visitor decide.
+// Payment Guard: a scam check before money moves, for any marketplace, job board or POS
+// page. Before a visitor pays or applies, code runs Shine Your Eye's scam check on the
+// other party's message and refuses a likely scam. An assistant can only propose a
+// payment; this guard and the visitor decide.
 //
-// The check is Shine Your Eye's own code, loaded from its site, and used only when its
-// SHA-256 matches the pinned digest in guard-pin.js. If it cannot load or does not match,
-// every payment is refused (fail closed). No visitor data is sent: the check runs here.
-
-import { SHINE_CHECKS } from "./guard-pin.js";
+// The check is Shine Your Eye's own code, fetched from its site and used only when its
+// SHA-256 matches the digest you pinned. If it cannot load or does not match, every
+// payment is refused (fail closed). No visitor data is sent: the check runs in the page.
+//
+// MIT licence. One file, no dependencies. Guide: tools/payment-guard/README.md
+// (https://github.com/theguynextd0r/shine-your-eye/tree/main/tools/payment-guard).
 
 /** Lowercase hex SHA-256 of some bytes. */
 async function sha256Hex(bytes) {
@@ -16,9 +18,13 @@ async function sha256Hex(bytes) {
 
 export class PaymentGuard {
   /**
-   * :param pin: {url, sha256} of Shine Your Eye's checks.js.
+   * :param pin: {url, sha256} of Shine Your Eye's checks.js, for example the SHINE_CHECKS
+   *   object that tools/payment-guard/pin.mjs writes.
    */
-  constructor(pin = SHINE_CHECKS) {
+  constructor(pin) {
+    if (!pin || !pin.url || !/^[0-9a-f]{64}$/.test(pin.sha256 || "")) {
+      throw new Error("PaymentGuard needs a pin: {url, sha256} of Shine Your Eye's checks.js.");
+    }
     this.pin = pin;
     this.status = "loading";
     this.reason = "The scam check is still loading.";
@@ -85,11 +91,25 @@ export class PaymentGuard {
     if (!listing) {
       return { ok: false, reason: "There is no such listing on this page.", field: "listingId" };
     }
-    const doing = listing.kind === "job" ? "application" : "payment";
+    return this.check(listing.sellerMessage, listing.kind === "job" ? "application" : "payment");
+  }
+
+  /**
+   * Decide whether money may move after this message from the other party. Read-only.
+   *
+   * :param message: What the seller, employer or payee wrote.
+   * :param doing: A word for the step being guarded, such as "payment", "application" or "transfer".
+   * :return: {ok: true, verdict, verdictLabel, redFlags, warning?} or
+   *   {ok: false, reason, field, verdict?, verdictLabel?, redFlags?}.
+   */
+  check(message, doing = "payment") {
+    if (typeof message !== "string" || !message.trim()) {
+      return { ok: false, reason: `Blocked: there is no message to check before this ${doing}.`, field: "message", verdict: "unchecked" };
+    }
     if (this.status !== "ready") {
       return { ok: false, reason: `Blocked: the ${doing} guard could not run Shine Your Eye's check. ${this.reason} Nothing was paid or sent.`, field: "listingId", verdict: "unchecked" };
     }
-    const result = this.checks.checkMessage(listing.sellerMessage);
+    const result = this.checks.checkMessage(message);
     const redFlags = (result.findings || [])
       .filter(function red(f) { return f.severity !== "info"; })
       .map(function flag(f) { return { title: f.title, quote: f.quote }; });
