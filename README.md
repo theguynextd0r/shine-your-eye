@@ -8,10 +8,21 @@ It is built for Nigeria first and also catches common scams from abroad: fake pa
 
 It is also an **open agentic website**. A small team of agents explains the result in plain English or Pidgin. Any other agentic website, such as a marketplace, a job board or a POS app, can call Shine Your Eye before its visitor pays. The call happens after the visitor agrees on a consent card, and the agents run in the visitor's browser.
 
-- **Live site:** `https://shine-your-eye.theguynextdoor0210.workers.dev`
-- **Network URL (for other sites):** `https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye`
-- **Second-origin demo caller:** `https://oja-corner-demo.theguynextdoor0210.workers.dev` *(Oja Corner, a fictional classifieds site)*
-- **Video (under 2 min):** *(YouTube link)*
+## Judges: try it in 2 minutes (no login, no key)
+
+1. **The payment guard (one click, no AI).** Open [Oja Corner](https://oja-corner-demo.theguynextdoor0210.workers.dev/), a demo classifieds site on another origin, and press **Pay seller** on the smartphone. Code re-runs Shine Your Eye's scam check and **blocks** it, quoting the seller's words. Press **Pay seller** on the blender: it goes through (demo, nothing is paid).
+2. **The check.** Open [Shine Your Eye](https://shine-your-eye.theguynextdoor0210.workers.dev/), choose an example (or paste any message), press **Check it**. Try the **Pidgin** button.
+3. **Agent to agent.** On Oja Corner, ask the assistant *"Should I pay the seller of the used smartphone?"*. A consent card shows exactly what will be sent to Shine Your Eye; press **Allow**, and Shine Your Eye's agents run in your browser and answer LIKELY SCAM. Then ask it to *"Pay the seller for me"*: the guard refuses, and no confirmation dialog appears that could be clicked through.
+
+| | |
+| --- | --- |
+| **Network URL** (for other sites) | `https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye` |
+| **Published files** | [agent-manifest.json](https://shine-your-eye.theguynextdoor0210.workers.dev/agent-manifest.json) · [shine_your_eye.network.json](https://shine-your-eye.theguynextdoor0210.workers.dev/shine_your_eye.network.json) · [links.json](https://shine-your-eye.theguynextdoor0210.workers.dev/links.json) · [runtime](site/runtime/) (the challenge's nsdeploy runtime, unchanged) |
+| **Second origin** | [Oja Corner](https://oja-corner-demo.theguynextdoor0210.workers.dev/) ([agent-manifest.json](https://oja-corner-demo.theguynextdoor0210.workers.dev/agent-manifest.json)) |
+| **Community tool** | [Payment Guard](tools/payment-guard/): a scam check before money moves, for any marketplace, in one file |
+| **Video (under 2 min)** | *(YouTube link)* |
+
+The chat is free with no key on a daily allowance (Cloudflare Workers AI, then Groq); if it is used up, the chat says so, and steps 1 and 2 still work because they need no AI.
 
 ![The check on a fake credit alert](docs/screenshots/check-fake-alert.png)
 
@@ -19,11 +30,26 @@ It is also an **open agentic website**. A small team of agents explains the resu
 
 | Criterion | Evidence |
 | --- | --- |
-| **Technological implementation** | Conforms to the [Open Agentic Web MVP spec](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md): HOCON network → resolved `shine_your_eye.network.json`, `agent-manifest.json`, `links.json`, the nsdeploy browser runtime, four registered site actions and an action bridge (table below). 22 Node tests, a keyless two-origin browser test (seller message and job post), and a proxy test. The verdict is decided by code (`site/js/checks.js`), so it is the same on the page, in the agents' tools and for other sites. |
-| **Design** | The check works with no key and no network call, in under a millisecond. Every red flag quotes its evidence. The tool never says "safe", links come back defanged (`hxxp://…[.]xyz`), and every result has "What to do now" and "What this check cannot know" sections. It works on phones, and the results switch between English and Pidgin. |
-| **Potential impact** | Bank-impersonation texts are a live problem in Nigeria: the [CBN warned the public about fake messages in its name in April 2026](https://economypost.ng/business/banking-and-finance/cbn-warns-nigerians-over-fake-messages-cybersecurity-threats/2026/04/22/), and [bank communicators warned about cloned bank websites in October 2026](https://pmnewsnigeria.com/2026/10/28/acamb-warns-bank-customers-as-fraudsters-deploy-fake-alerts-cloned-websites/). Because Shine Your Eye shares its checks through the spec, any Nigerian site can add a scam check before money moves with three lines in its network. [Oja Corner](caller-demo/) shows a classifieds site doing it for both a seller and a job post. |
-| **Quality of the idea** | It improves a proven idea (scam checkers exist) in three ways. It can be called as a service by other agent sites. Code gives the verdict and the model only explains it. It runs local checks that general tools lack: the CBN NUBAN account check digit, look-alike domains for Nigerian banks, call-forwarding USSD codes, fake job offers (fees to apply, free-email recruiters, hotel interviews), and "pay small, collect big" amounts in English, Pidgin, Yoruba, Hausa and Igbo. |
-| **Honesty** | Results include the first blind run and what it missed. The Limits section below says what is not done. |
+| **Technological implementation** | Conforms to the [Open Agentic Web MVP spec](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) (table below), on the challenge runtime at its 23 Dec 2026 security fixes. Three agents, five registered site actions (one `irreversible`, guarded), a read-only action bridge for other sites, a publisher-funded default router with BYOK. **33 automated tests** (`npm test`), a keyless two-origin browser test (`npm run e2e`), and a spec validator (`npm run validate`: 33 checks pass on both sites, and its tests break a copy six ways and catch each). |
+| **Design** | One idea, three places: the **Check it** button, the agent chat, and other sites' Pay buttons, all running the same code (`site/js/checks.js`). No key or login; works on phones; English or Pidgin. Every red flag quotes its evidence, links come back defanged, and it never says "safe". Empty input, AI allowance used up and an unloadable check each get a plain message. |
+| **Potential impact** | Bank-impersonation texts are a live problem in Nigeria: the [CBN warned the public about fake messages in its name in April 2026](https://economypost.ng/business/banking-and-finance/cbn-warns-nigerians-over-fake-messages-cybersecurity-threats/2026/04/22/), and [bank communicators warned about cloned bank websites in October 2026](https://pmnewsnigeria.com/2026/10/28/acamb-warns-bank-customers-as-fraudsters-deploy-fake-alerts-cloned-websites/). Any marketplace, job board or POS page can add the check **before money moves**: as a partner network (three lines in its HOCON) or with the [Payment Guard](tools/payment-guard/) file. Tested on real texts from the author's phone, not only demo data. |
+| **Quality of the idea** | Scam checkers exist; this one is built to be called **at the moment of payment, by someone else's site**. The model can only propose a payment: code re-checks, refuses a likely scam, and only the visitor can override. The check code is pinned by SHA-256 and fails closed. It knows local signals general tools lack: the CBN NUBAN check digit, look-alike Nigerian bank domains, call-forwarding USSD codes, pay-to-apply jobs, and "pay small, collect big" amounts in English, Pidgin, Yoruba, Hausa and Igbo. |
+| **Honesty** | Each number below has a command that reproduces it. Results show the first blind runs and what they missed; Limits says what is not done. |
+
+## Claims and how to check them
+
+| Claim | Proof |
+| --- | --- |
+| 29 of 49 scams caught on the independent NaijaScamBench in the first blind run, 1 false alarm in 131 | `npm run eval:blind-v1.0.0` (frozen rules, `eval/versions/checks_v1.0.0.js`, SHA-256 in `eval/CHECKSUMS.sha256`) |
+| 11 of 13 scams on real texts from the author's phone caught in the first blind run, 1 cautious warning on 16 ordinary texts | `npm run eval:blind-v1.2.1` (set locked by checksum before the run, `eval/data/REAL_SET_LOCK.sha256`) |
+| After fixing what was missed: 47 of 49 and 0 of 131 on the benchmark; 13 of 13 and 1 of 16 on the phone set (tuned, so optimistic) | `npm run eval` |
+| 15 of 15 common scams from abroad flagged (14 as LIKELY SCAM), 0 of 10 ordinary texts (written by us, not a measured result) | `npm run qa:abroad` |
+| The guard blocks the two scam listings, lets the two honest ones through, and blocks everything if the check code is changed, missing or unreachable | `node --test caller-demo/tests` and `npm run e2e` |
+| 33 automated tests pass | `npm test` |
+| Both sites pass 33 spec checks | `npm run validate` |
+| After **Decline**, the partner receives 0 requests; no `Authorization` header ever reaches it | `npm run e2e` |
+| A check takes well under a millisecond (median 0.1–0.7 ms per message, depending on the set) | `npm run eval` (prints the median time per message) |
+| Six real agent conversations on the live sites matched the code's verdict | "Agent runs on the live sites" below |
 
 ## Spec conformance
 
@@ -70,7 +96,7 @@ Run them yourself: `npm run eval` (current rules), `npm run eval:blind-v1.0.0` a
 | NaijaScamBench v0, after reviewing the misses | v1.4.0 | 180 (49 / 131) | 47 / 49 (95.9%) | 39 / 49 | 0 / 131 | Optimistic: rules were tuned on this set |
 | Development set (incl. 10 job messages) | v1.4.0 | 55 (37 / 18) | 37 / 37 | 34 / 37 | 0 / 18 | Optimistic: used to write the rules |
 
-Speed: median 0.06 ms and p95 0.2–1 ms per message on Node 22. In the browser the page shows the time it took.
+Speed: median 0.1–0.7 ms per message on Node 22, depending on the set (24 Dec 2026). In the browser the page shows the time it took.
 
 What the first blind run missed: Ponzi offers worded as "put N20k, collect N60k"; messages in Yoruba, Hausa and Igbo; "next of kin" and romance stories; and "pay to release" written in the reverse order. v1.1 added rules for these, and two messages are still missed: a forex "account manager" pitch and an Igbo "new number" message. NaijaScamBench is mostly constructed by the Xvimo team (see `eval/data/NAIJASCAMBENCH_README.md`), so real messages are the better test.
 
@@ -143,7 +169,7 @@ Shine Your Eye's bridge shares three read-only actions with every site (`callerO
 - **Pidgin:** the verdicts, headings and main red-flag titles were checked by the author, who is Nigerian and lives in Lagos (21 Dec 2026). The longer explanation for each red flag was written by us and may read a little formal (`site/js/pidgin.js`). The account-number line stays in English.
 - **Local languages are thin.** It has a few Yoruba, Hausa and Igbo words for "day", "week", "receive" and "changed my number", and nothing more. Pidgin coverage is better but not complete.
 - **The test sets are small**, and two of them shaped the rules (see Results).
-- **Oja Corner is a fictional demo**: two made-up items and two made-up job posts, no payments or applications.
+- **Oja Corner is a fictional demo**: two made-up items and two made-up job posts. Pay and Apply only show a demo result; nothing is paid or sent. The payment guard downloads Shine Your Eye's check code from its site (nothing about the visitor is sent) and refuses everything if that code cannot load or does not match its pinned SHA-256.
 - **Runtime limits (nsdeploy, unchanged):** `write` actions run without a dialog. The only write here replaces the page's own result panel. The consent card shows the first 140 characters of a request. The LLM provider must allow browser calls (CORS). The network file, instructions included, is public.
 - **Older phones:** the **Check it** button works on any browser from the last few years (no newer regex features). The agent chat comes from the challenge's runtime (`runtime/`, unchanged) and needs Safari 16.4+ on iPhone or a recent Chrome, Edge or Firefox.
 - **The free chat** (`proxy/`) runs on Cloudflare Workers AI's free daily allowance (roughly 15–25 questions a day), then on Groq's free plan (about 100 requests a day). When both are used, the chat says so until the next day; the **Check it** button always works. Google AI Studio is supported as a further backup but off: in testing its free tier took minutes to answer.
@@ -166,9 +192,11 @@ Shine Your Eye's bridge shares three read-only actions with every site (`callerO
 | `site/js/checks.js` | The checks: the single source of every verdict |
 | `site/shine_your_eye.hocon` | The agent network (source of truth) |
 | `site/site-actions.js`, `site/bridge/bridge-actions.js` | What the agents and other sites can call |
-| `caller-demo/` | Oja Corner, the second-origin caller |
+| `caller-demo/` | Oja Corner, the second-origin caller, with its payment guard (`js/guard.js`, `js/guard-pin.js`) |
+| `tools/payment-guard/` | **Community tool:** the Payment Guard file, its pin script and a guide for other sites |
+| `tools/validate/` | Spec validator for a site folder, with tests that break a copy and check each break is caught |
 | `proxy/` | Publisher-funded router (Cloudflare Worker) |
-| `eval/` | Test sets, evidence script, frozen v1.0.0 rules, results |
+| `eval/` | Test sets, evidence script, frozen first versions of the rules, results, `qa/` check with scams from abroad |
 | `tools/agentify/` | Build, serve and partner-check scripts from cognizant-ai-labs/agentic-web (Apache 2.0) |
 | `tools/e2e/` | Keyless two-origin browser test |
 | `docs/` | Plan, video script, X thread, Devpost text, screenshots |

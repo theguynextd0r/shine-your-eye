@@ -29,6 +29,7 @@
       <h1>Shine your eye before you click, pay or reply.</h1>
       <p class="lede">Paste the SMS, WhatsApp message, job offer, link or account number. You get the red flags, the exact words that raised them, and what to do now. The check runs in your browser and never opens the link.</p>
       <p class="lede lede-small">Built first for the scams people in Nigeria get every day. It also catches the common ones everywhere: fake parcel fees, "your account is locked" links, "you won" prizes and work-from-home job offers.</p>
+      <p class="try-box"><strong>New here?</strong> See it stop a payment: open <a href="https://oja-corner-demo.theguynextdoor0210.workers.dev/">Oja Corner</a>, a demo classifieds site, and press <strong>Pay seller</strong> on the smartphone. Or choose an example below and press <strong>Check it</strong>.</p>
     </section>
 
     <section id="check" class="card wrap" aria-labelledby="check-heading">
@@ -75,6 +76,7 @@
         <dt>Shared with every site</dt><dd><code>check_message</code>, <code>check_link</code>, <code>check_account</code> (read-only, no page state, nothing personal kept)</dd>
         <dt>Add to your network</dt><dd>Put the network URL in your agent's <code>tools</code>, its origin in <code>allowed_peers</code>, and a label in <code>link_labels</code>. See the <a href="https://github.com/theguynextd0r/shine-your-eye#call-it-from-your-site">developer guide</a>.</dd>
         <dt>Example caller</dt><dd><a id="caller-demo-link" href="https://oja-corner-demo.theguynextdoor0210.workers.dev/">Oja Corner</a>, a demo marketplace on another origin that asks Shine Your Eye before a buyer pays.</dd>
+        <dt>Payment Guard</dt><dd>One file that runs this check before a Pay or Apply button and blocks a likely scam, with the check code pinned by SHA-256. <a href="https://github.com/theguynextd0r/shine-your-eye/tree/main/tools/payment-guard">Guide and code</a> (MIT).</dd>
       </dl>
     </section>
 

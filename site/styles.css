@@ -161,3 +161,5 @@ body > dialog button { margin-right: 8px; }
 .results { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 0.95rem; }
 .results th, .results td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.12); vertical-align: top; }
 .results th { font-weight: 700; }
+
+.try-box { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #fff6dd; border: 1px solid #f0d58a; max-width: 760px; }
