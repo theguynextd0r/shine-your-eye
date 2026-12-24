@@ -8,7 +8,7 @@ Paste each part into the matching Devpost field. The long text goes in **About t
 
 **Tagline (Elevator pitch):** A scam check that other websites can call before money moves. Shine your eye before you click, pay or reply.
 
-**Video:** *(YouTube link)*
+**Video:** https://youtu.be/Sv1nDwv5oBY
 
 **Try it out links:**
 - https://shine-your-eye.theguynextdoor0210.workers.dev/

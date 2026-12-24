@@ -21,9 +21,11 @@ It is also an **open agentic website**. A small team of agents explains the resu
 | **Second origin** | [Oja Corner](https://oja-corner-demo.theguynextdoor0210.workers.dev/) ([agent-manifest.json](https://oja-corner-demo.theguynextdoor0210.workers.dev/agent-manifest.json)) |
 | **Community tool** | [Payment Guard](tools/payment-guard/): a scam check before money moves, for any marketplace, in one file |
 | **Public list** | Proposed for the spec repo's [list of agentic websites](https://github.com/cognizant-ai-labs/agentic-web/pull/378) |
-| **Video (under 2 min)** | *(YouTube link)* |
+| **Video (1:59)** | [youtu.be/Sv1nDwv5oBY](https://youtu.be/Sv1nDwv5oBY) |
 
 The chat is free with no key on a daily allowance (Cloudflare Workers AI, then Groq); if it is used up, the chat says so, and steps 1 and 2 still work because they need no AI.
+
+![The payment guard blocks a likely scam on Oja Corner](docs/screenshots/payment-guard-blocks.jpg)
 
 ![The check on a fake credit alert](docs/screenshots/check-fake-alert.png)
 
