@@ -93,7 +93,7 @@ Every number has a command in the repo that reproduces it.
 
 ### Community tool
 
-**Payment Guard** (`tools/payment-guard/`, MIT) lets any marketplace, job board or POS page run Shine Your Eye's scam check before money moves, with one file. It downloads the check code, verifies it against a pinned SHA-256, and fails closed. It comes with a pin script and a short guide. The repo also includes an offline spec validator (`npm run validate`) that any agentic website can run on its own folder. I've also proposed Shine Your Eye for the spec repo's public list of agentic websites (cognizant-ai-labs/agentic-web PR #378).
+**Payment Guard** (`tools/payment-guard/`, MIT) lets any marketplace, job board or POS page run Shine Your Eye's scam check before money moves, with one file. It downloads the check code, verifies it against a pinned SHA-256, and fails closed. It comes with a pin script and a short guide. The repo also includes an offline spec validator (`npm run validate`) that any agentic website can run on its own folder. Both sites are now in the spec repo's public list of agentic websites (cognizant-ai-labs/agentic-web PR #378, merged by the maintainers on 25 Dec 2026).
 
 ---
 
